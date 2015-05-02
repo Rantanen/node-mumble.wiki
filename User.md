@@ -6,6 +6,7 @@ This class represents a single user on a server.
    * [User.outputStream()](#useroutputstream)
    * [User.canTalk()](#usercantalk)
    * [User.canHear()](#usercanhear)
+   * [User.sendMessage(message)](#usersendmessagemessage)
  * Attributes
    * [User.session](#usersession)
    * [User.name](#username)
@@ -27,6 +28,7 @@ This class represents a single user on a server.
    * [Event: suppress](#event-suppress)
    * [Event: recording](#event-recording)
    * [Event: priority-speaker](#event-priority-speaker)
+   * [Event: disconnect](#event-disconnect)
 
 ## Methods
 
@@ -41,6 +43,13 @@ Will return true when the user is neither *mute*, *selfMute* nor *suppress*.
 ### User.canHear()
 
 Will return true when the user is not *selfDeaf* nor *deaf*.
+
+### User.sendMessage(message)
+
+Will send a text-message to this user.
+
+#### Parameters
+ * **message**: The text to send to the user.
 
 ## Attributes
 
@@ -157,3 +166,8 @@ When this user gains or loses priority-speaker status.
 
 #### Parameters
  * **priority**: *true* if the user is now priority speaker and *false* otherwise.
+### Event: disconnect
+
+```function() { ... }```
+
+This event is fired when this user has disconnected.
