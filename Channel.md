@@ -13,6 +13,7 @@ A channel on amumble server.
    * [Event: links-add](#event-links-add)
    * [Event: links-remove](#event-links-remove)
    * [Event: move](#event-move)
+   * [Event: remove](#event-remove)
 
 ## Methods
 
@@ -76,3 +77,9 @@ When this channel gets moved, this event will be fired.
 #### Parameters
  * **oldParent**: The old parent of this channel.
  * **newParent**: The new parent of this channel (The channel it was moved into).
+
+### Event: remove
+
+```function() { ... }```
+
+When this channel was removed, this event will be fired.
