@@ -4,7 +4,39 @@ Create this class by invoking ```Mumble.connect()``` and listening for it's call
 
  * Methods
    * [Connection.inputStream()](#connectioninputstream)
-
+   * [Connection.outputStream([sessionId])](#connectionoutputstreamsessionid)
+   * [Connection.authenticate(username[, password])](#connectionauthenticateusername-password)
+   * [Connection.joinPath(path)](#connectionjoinpathpath)
+   * [Connection.disconnect()](#connectiondisconnect)
+   * [Connection.userByName(name)](#connectionuserbynamename)
+   * [Connection.channelByName(name)](#connectionchannelbynamename)
+   * [Connection.userById(userId)](#connectionuserbyiduserid)
+   * [Connection.channelById(channelId)](#connectionchannelbyidchannelid)
+   * [Connection.users()](#connectionusers)
+   * [Connection.sendMessage(type, data)](#connectionsendmessagetypedata)
+   * [Connection.sendVoice(chunk)](#connectionsendvoicechunk)
+ * Attributes
+   * Connection.ready
+   * Connection.connection
+   * Connection.rootChannel
+   * Connection.user
+ * Events
+   * Event: ready
+   * Event: message
+   * Event: user-move
+   * Event: Event: user-mute
+   * Event: user-self-mute
+   * Event: user-self-deaf
+   * Event: user-suppress
+   * Event: user-recording
+   * Event: user-priority-speaker
+   * Event: user-connected
+   * Event: channel-rename
+   * Event: channel-links-add
+   * Event: channel-links-remove
+   * Event: channel-move
+   * Event: channel-created
+   
 ## Methods
 
 ### Connection.inputStream()
@@ -86,6 +118,20 @@ Find a specific channel by it's channelId. The returned value will be of type ``
 
 This will return an array containing all users currently connected to the server.
 
+### Connection.sendMessage(type, data)
+
+Will send a raw message to the server. I.e. invoke a message on the socket directly. Have a look at the ```MumbleConnection``` class for further documentation. You will most probably not need this unless you want to do manipulations on the protocol manually.
+
+### Connection.sendVoice(chunk)
+
+Please consider using the input- and outputStreams instead. This will send a chunk of raw audio directly to the server.
+
+#### Parameters
+ * **chunk**: The chunk of audio to send as unencoded raw audio. Should be **48.000Hz, mono, signed 16 bit little endian integer** audio.
+
+ 
+## Attributes
+
 ### Connection.ready
 
 When the connection is ready, all users and channels were fetched and the initial *ServerSync* was sent, this boolean will be *true*, otherwise *false*.
@@ -102,16 +148,7 @@ A reference to the root channel of the server. This is an instance of the Channe
 
 Your own user. Will only be accessible after the "ready" event was fired.
 
-### Connection.sendMessage(type, data)
-
-Will send a raw message to the server. I.e. invoke a message on the socket directly. Have a look at the ```MumbleConnection``` class for further documentation. You will most probably not need this unless you want to do manipulations on the protocol manually.
-
-### Connection.sendVoice(chunk)
-
-Please consider using the input- and outputStreams instead. This will send a chunk of raw audio directly to the server.
-
-#### Parameters
- * **chunk**: The chunk of audio to send as unencoded raw audio. Should be **48.000Hz, mono, signed 16 bit little endian integer** audio.
+## Events
 
 ### Event: ready
 
@@ -141,7 +178,7 @@ Fired once a user moved from one channel to another.
  * **oldChannel**: Channel the user left.
  * **newChannel**: Channel the user entered.
 
-### Event: Event: user-mute
+### Event: user-mute
 
 ```function(user, muted) { ... }```
 
