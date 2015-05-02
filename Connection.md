@@ -30,12 +30,14 @@ Create this class by invoking ```Mumble.connect()``` and listening for it's call
    * [Event: user-suppress](#event-user-suppress)
    * [Event: user-recording](#event-user-recording)
    * [Event: user-priority-speaker](#event-user-priority-speaker)
-   * [Event: user-connected](#event-user-connected)
+   * [Event: user-connect](#event-user-connect)
+   * [Event: user-disconnect](#event-user-disconnect)
    * [Event: channel-rename](#event-channel-rename)
    * [Event: channel-links-add](#event-channel-links-add)
    * [Event: channel-links-remove](#event-channel-links-remove)
    * [Event: channel-move](#event-channel-move)
-   * [Event: channel-created](#event-channel-created)
+   * [Event: channel-create](#event-channel-create)
+   * [Event: channel-remove](#event-channel-remove)
 
 ## Methods
 
@@ -238,7 +240,7 @@ When a user gains or loses priority-speaker status.
  * **user**: User whos status has changed.
  * **priority**: *true* if the user is now priority speaker and *false* otherwise.
 
-### Event: user-connected
+### Event: user-connect
 
 ```function(user) { ... }```
 
@@ -246,6 +248,16 @@ Will be fired when a new user connected.
 
 #### Parameters
  * **user**: The user who has just connected.
+
+
+### Event: user-disconnect
+
+```function(user) { ... }```
+
+Will be fired when a new user disconnected.
+
+#### Parameters
+ * **user**: The user who has just disconnected.
 
 ### Event: channel-rename
 
@@ -289,7 +301,7 @@ When a channel gets moved, this event will be fired.
  * **oldParent**: The old parent of this channel.
  * **newParent**: The new parent of this channel (The channel it was moved into).
 
-### Event: channel-created
+### Event: channel-create
 
 ```function(channel) { ... }```
 
@@ -297,3 +309,12 @@ Emitted whenever a new channel was created.
 
 #### Parameters
  * **channel**: The newly created channel.
+
+### Event: channel-remove
+
+```function(channel) { ... }```
+
+Emitted whenever a new channel was removed.
+
+#### Parameters
+ * **channel**: The former channel.
