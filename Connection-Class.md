@@ -13,30 +13,30 @@ Create this class by invoking ```Mumble.connect()``` and listening for it's call
    * [Connection.userById(userId)](#connectionuserbyiduserid)
    * [Connection.channelById(channelId)](#connectionchannelbyidchannelid)
    * [Connection.users()](#connectionusers)
-   * [Connection.sendMessage(type, data)](#connectionsendmessagetypedata)
+   * [Connection.sendMessage(type, data)](#connectionsendmessagetype-data)
    * [Connection.sendVoice(chunk)](#connectionsendvoicechunk)
  * Attributes
-   * Connection.ready
-   * Connection.connection
-   * Connection.rootChannel
-   * Connection.user
+   * [Connection.ready](#connectionready)
+   * [Connection.connection](#connectionconnection)
+   * [Connection.rootChannel](#connectionrootchannel)
+   * [Connection.user](#connectionuser)
  * Events
-   * Event: ready
-   * Event: message
-   * Event: user-move
-   * Event: Event: user-mute
-   * Event: user-self-mute
-   * Event: user-self-deaf
-   * Event: user-suppress
-   * Event: user-recording
-   * Event: user-priority-speaker
-   * Event: user-connected
-   * Event: channel-rename
-   * Event: channel-links-add
-   * Event: channel-links-remove
-   * Event: channel-move
-   * Event: channel-created
-   
+   * [Event: ready](#event-ready)
+   * [Event: message](#event-message)
+   * [Event: user-move](#event-user-move)
+   * [Event: Event: user-mute](#event-user-mute)
+   * [Event: user-self-mute](#event-user-self-mute)
+   * [Event: user-self-deaf](#event-user-self-deaf)
+   * [Event: user-suppress](#event-user-suppress)
+   * [Event: user-recording](#event-recording)
+   * [Event: user-priority-speaker](#event-user-priority-speaker)
+   * [Event: user-connected](#event-user-connected)
+   * [Event: channel-rename](#event-channel-rename)
+   * [Event: channel-links-add](#event-channel-links-add)
+   * [Event: channel-links-remove](#event-channel-links-remove)
+   * [Event: channel-move](#event-channel-move)
+   * [Event: channel-created](#event-channel-created)
+
 ## Methods
 
 ### Connection.inputStream()
@@ -129,7 +129,7 @@ Please consider using the input- and outputStreams instead. This will send a chu
 #### Parameters
  * **chunk**: The chunk of audio to send as unencoded raw audio. Should be **48.000Hz, mono, signed 16 bit little endian integer** audio.
 
- 
+
 ## Attributes
 
 ### Connection.ready
