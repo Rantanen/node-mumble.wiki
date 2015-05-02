@@ -1,6 +1,11 @@
-## Connection
-
 Create this class by invoking ```Mumble.connect()``` and listening for it's callback. This is a connection to the mumble server you specified earlier and on which you now can work.
+
+## Index
+
+ * Methods
+   * [Connection.inputStream()](#Connection.inputStream())
+
+## Methods
 
 ### Connection.inputStream()
 
