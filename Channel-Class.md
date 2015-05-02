@@ -3,7 +3,7 @@ A channel on amumble server.
 ## Index
 
  * Methods
-   * [Channel.sendMessage](#channelsendmessage)
+   * [Channel.sendMessage(message)](#channelsendmessagemessage)
  * Attributes
    * [Channel.links](#channellinks)
    * [Channel.children](#channelchildren)
