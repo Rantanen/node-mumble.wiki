@@ -3,7 +3,7 @@ Create this class by invoking ```Mumble.connect()``` and listening for it's call
 ## Index
 
  * Methods
-   * [Connection.inputStream()](#Connection.inputStream())
+   * [Connection.inputStream()](#connectioninputstream)
 
 ## Methods
 
