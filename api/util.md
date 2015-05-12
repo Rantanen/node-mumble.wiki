@@ -19,10 +19,8 @@ Converts a number to Mumble varint
 
 **Kind**: global function  
 **Returns**: <code>Buffer</code> - Varint encoded number  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| Integer | <code>Number</code> | to convert |
+**Params**
+- Integer <code>Number</code> - to convert
 
 <a name="fromVarint"></a>
 ## fromVarint(Varint) ⇒ <code>Number</code>
@@ -30,10 +28,8 @@ Converts a Mumble varint to an integer
 
 **Kind**: global function  
 **Returns**: <code>Number</code> - Decoded integer  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| Varint | <code>Buffer</code> | to convert |
+**Params**
+- Varint <code>Buffer</code> - to convert
 
 <a name="readPermissions"></a>
 ## readPermissions(permissionFlags) ⇒ <code>Object</code>
@@ -41,10 +37,8 @@ Read permission flags into an permission object.
 
 **Kind**: global function  
 **Returns**: <code>Object</code> - Permission object with the bit flags decoded.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| permissionFlags | <code>Number</code> | Permission bit flags |
+**Params**
+- permissionFlags <code>Number</code> - Permission bit flags
 
 <a name="writePermissions"></a>
 ## writePermissions(permissionObject) ⇒ <code>Number</code>
@@ -52,8 +46,6 @@ Read permission flags into an permission object.
 
 **Kind**: global function  
 **Returns**: <code>Number</code> - Permission bit flags  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| permissionObject | <code>Object</code> | Permissions object |
+**Params**
+- permissionObject <code>Object</code> - Permissions object
 

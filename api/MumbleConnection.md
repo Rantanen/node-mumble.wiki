@@ -12,10 +12,8 @@
 Mumble connection
 
 **Kind**: global function  
-
-| Param | Description |
-| --- | --- |
-| socket | SSL socket connected to the server. |
+**Params**
+- socket - SSL socket connected to the server.
 
 
 * [MumbleConnection(socket)](#MumbleConnection)
@@ -55,51 +53,43 @@ Send the static init information
 Authenticate the user
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| name | Username |
+**Params**
+- name - Username
 
 <a name="MumbleConnection#sendMessage"></a>
 ### mumbleConnection.sendMessage(type, data)
 Send a protocol message
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| type | Message type ID |
-| data | Message data |
+**Params**
+- type - Message type ID
+- data - Message data
 
 <a name="MumbleConnection#outputStream"></a>
 ### mumbleConnection.outputStream(userSession)
 Returns a new output stream for audio.
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| userSession | int      Optional user session ID. If omitted the output stream will receive      the mixed audio output for all users. |
+**Params**
+- userSession - int
+     Optional user session ID. If omitted the output stream will receive
+     the mixed audio output for all users.
 
 <a name="MumbleConnection#inputStream"></a>
 ### mumbleConnection.inputStream(whisperId)
 Returns a new input stream for audio.
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| whisperId | <code>Number</code> | Optional whisper group ID. |
+**Params**
+- whisperId <code>Number</code> - Optional whisper group ID.
 
 <a name="MumbleConnection#joinPath"></a>
 ### mumbleConnection.joinPath(url)
 Join a channel specified by a Mumble URL
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| url | Mumble URL |
+**Params**
+- url - Mumble URL
 
 <a name="MumbleConnection#sendVoice"></a>
 ### mumbleConnection.sendVoice(packet, whisperTarget)
@@ -109,22 +99,20 @@ TODO: Add a flush timeout to flush remaining audio data if
       the buffer contains remnant data.
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| packet | <code>Buffer</code> | PCM audio data in 16bit unsigned LE format. |
-| whisperTarget | <code>Number</code> | Optional whisper target ID. |
+**Params**
+- packet <code>Buffer</code> - PCM audio data in 16bit unsigned LE format.
+- whisperTarget <code>Number</code> - Optional whisper target ID.
 
 <a name="MumbleConnection#sendVoiceFrame"></a>
 ### mumbleConnection.sendVoiceFrame(frame, whisperTarget)
 Send a voice frame.
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| frame | <code>Buffer</code> | Voice frame.        The buffer must be the size of a one frame.        Use sendVoice to send arbitrary length buffers. |
-| whisperTarget | <code>Number</code> | Optional whisper target ID. |
+**Params**
+- frame <code>Buffer</code> - Voice frame.
+       The buffer must be the size of a one frame.
+       Use sendVoice to send arbitrary length buffers.
+- whisperTarget <code>Number</code> - Optional whisper target ID.
 
 <a name="MumbleConnection#sendEncodedFrame"></a>
 ### mumbleConnection.sendEncodedFrame(packet, whisperTarget)
@@ -133,11 +121,9 @@ Send encoded voice frames.
 TODO: Support packet array for multiple frames within one audio packet.
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| packet | <code>Buffer</code> | Encoded frame. |
-| whisperTarget | <code>Number</code> | Optional whisper target ID. |
+**Params**
+- packet <code>Buffer</code> - Encoded frame.
+- whisperTarget <code>Number</code> - Optional whisper target ID.
 
 <a name="MumbleConnection#disconnect"></a>
 ### mumbleConnection.disconnect()
@@ -149,92 +135,74 @@ Disconnects the client from Mumble
 Process incoming message
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| type | Message type ID |
-| data | Message data |
+**Params**
+- type - Message type ID
+- data - Message data
 
 <a name="MumbleConnection#_processMessage"></a>
 ### mumbleConnection._processMessage(type, msg)
 Process incoming protobuf message
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| type | Message type ID |
-| msg | Message |
+**Params**
+- type - Message type ID
+- msg - Message
 
 <a name="MumbleConnection#_onCodecVersion"></a>
 ### mumbleConnection._onCodecVersion(msg)
 Handle codecVersion message
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| msg | Codec message |
+**Params**
+- msg - Codec message
 
 <a name="MumbleConnection#_onPing"></a>
 ### mumbleConnection._onPing(msg)
 Handle ping message
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| msg | Ping message |
+**Params**
+- msg - Ping message
 
 <a name="MumbleConnection#_onChannelState"></a>
 ### mumbleConnection._onChannelState(channelData)
 Handle channel state message
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| channelData | Channel state message |
+**Params**
+- channelData - Channel state message
 
 <a name="MumbleConnection#_onUserState"></a>
 ### mumbleConnection._onUserState(userState)
 Handle user state message
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| userState | User state message |
+**Params**
+- userState - User state message
 
 <a name="MumbleConnection#_onServerSync"></a>
 ### mumbleConnection._onServerSync(syncData)
 Handle server sync message
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| syncData | Server sync message |
+**Params**
+- syncData - Server sync message
 
 <a name="MumbleConnection#_onReject"></a>
 ### mumbleConnection._onReject(reject)
 Handle the reject message
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| reject | Reject message |
+**Params**
+- reject - Reject message
 
 <a name="MumbleConnection#_onUDPTunnel"></a>
 ### mumbleConnection._onUDPTunnel(data)
 Handle incoming voice data
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| data | Voice packet |
+**Params**
+- data - Voice packet
 
 <a name="MumbleConnection#_processAudio"></a>
 ### mumbleConnection._processAudio()
@@ -252,10 +220,8 @@ Mix a punch of different audio buffers into one
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Returns**: <code>Buffer</code> - Mixed audio sample buffer  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| decoded | <code>Buffer</code> | Decoded audio sample buffers |
+**Params**
+- decoded <code>Buffer</code> - Decoded audio sample buffers
 
 <a name="MumbleConnection#_waitForPrefix"></a>
 ### mumbleConnection._waitForPrefix()
@@ -272,12 +238,10 @@ Send the ping message
 Look up a channel by channel name under a parent
 
 **Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-
-| Param | Description |
-| --- | --- |
-| parentId | Parent channel ID |
-| name | Channel name to be looked up |
-| caseInsensitive | true to perform case insensitive name comparison |
+**Params**
+- parentId - Parent channel ID
+- name - Channel name to be looked up
+- caseInsensitive - true to perform case insensitive name comparison
 
 <a name="encodeVersion"></a>
 ## encodeVersion()

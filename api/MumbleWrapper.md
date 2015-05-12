@@ -35,10 +35,8 @@ Find a specific channel by its channelId.
 
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
 **Returns**: <code>Channel</code> - - The channel found or undefined.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| id | <code>Number</code> | Channel ID to search for. |
+**Params**
+- id <code>Number</code> - Channel ID to search for.
 
 <a name="MumbleWrapper#userById"></a>
 ### mumbleWrapper.userById(id) ⇒ <code>User</code>
@@ -49,10 +47,8 @@ different sessions.
 
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
 **Returns**: <code>User</code> - - The user found or undefined.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| id | <code>Number</code> | The user ID to search for. |
+**Params**
+- id <code>Number</code> - The user ID to search for.
 
 <a name="MumbleWrapper#channelByName"></a>
 ### mumbleWrapper.channelByName(name) ⇒ <code>Channel</code>
@@ -60,10 +56,8 @@ Find a specific channel by its name.
 
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
 **Returns**: <code>Channel</code> - - The channel found or undefined.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | Channel name to search for. |
+**Params**
+- name <code>String</code> - Channel name to search for.
 
 <a name="MumbleWrapper#userByName"></a>
 ### mumbleWrapper.userByName(name) ⇒ <code>User</code>
@@ -71,20 +65,16 @@ Find a specific user by its name.
 
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
 **Returns**: <code>User</code> - - The user found or undefined.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | User name to search for. |
+**Params**
+- name <code>String</code> - User name to search for.
 
 <a name="MumbleWrapper#inputStreamForUser"></a>
 ### mumbleWrapper.inputStreamForUser(sessionId)
 Allocates an input stream for a specific user session
 
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| sessionId | <code>Number</code> &#124; <code>Array</code> | Single user session ID or an array of those. |
+**Params**
+- sessionId <code>Number</code> | <code>Array</code> - Single user session ID or an array of those.
 
 <a name="MumbleWrapper#authenticate"></a>
 ### mumbleWrapper.authenticate(name, password)
@@ -95,11 +85,11 @@ handshake is done the client emits `initialized` event and the rest of the
 functionality will be available.
 
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | Username. Ignored for registered users who will use the username      registered with the certificate. |
-| password | <code>String</code> | Optional password. Required if the username is in use and certificate      isn't supplied. |
+**Params**
+- name <code>String</code> - Username. Ignored for registered users who will use the username
+     registered with the certificate.
+- password <code>String</code> - Optional password. Required if the username is in use and certificate
+     isn't supplied.
 
 <a name="MumbleWrapper#sendMessage"></a>
 ### mumbleWrapper.sendMessage(name, data)
@@ -110,11 +100,12 @@ method can be used to invoke functionality not otherwise exposed by the API.
 Shouldn't be needed for most operations.
 
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | Protocol buffer message name.      Reference mumble protocol buffer documentation:      https://github.com/mumble-voip/mumble/blob/master/src/Mumble.proto |
-| data | <code>Object</code> | JavaScript object representation of the protocol buffer message to      serialize. |
+**Params**
+- name <code>String</code> - Protocol buffer message name.
+     Reference mumble protocol buffer documentation:
+     https://github.com/mumble-voip/mumble/blob/master/src/Mumble.proto
+- data <code>Object</code> - JavaScript object representation of the protocol buffer message to
+     serialize.
 
 <a name="MumbleWrapper#outputStream"></a>
 ### mumbleWrapper.outputStream(userid) ⇒ <code>MumbleOutputStream</code>
@@ -123,10 +114,9 @@ Retrieves an audio output stream.
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
 **Returns**: <code>MumbleOutputStream</code> - -
      Output stream that can be used to stream the audio out.  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| userid | <code>Number</code> | Optional user session ID. Defines the user whose audio the stream will      handle. If omitted the stream will output mixed audio. |
+**Params**
+- userid <code>Number</code> - Optional user session ID. Defines the user whose audio the stream will
+     handle. If omitted the stream will output mixed audio.
 
 <a name="MumbleWrapper#inputStream"></a>
 ### mumbleWrapper.inputStream() ⇒ <code>MumbleInputSTream</code>
@@ -149,10 +139,8 @@ Sends a raw voice frame to the server.
 Consider using the streams.
 
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| chunk | <code>Buffer</code> | 16bitLE PCM buffer of voice audio. |
+**Params**
+- chunk <code>Buffer</code> - 16bitLE PCM buffer of voice audio.
 
 <a name="MumbleWrapper#disconnect"></a>
 ### mumbleWrapper.disconnect()
@@ -171,10 +159,8 @@ Invoked when the server notifies us of user leaving.
 Wraps source events to be emitted from the Wrapper as well.
 
 **Kind**: instance method of <code>[MumbleWrapper](#MumbleWrapper)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| source | <code>Object</code> | Original event source |
-| prefix | <code>String</code> | Event prefix for the events the source emits. |
-| events | <code>Array.&lt;String&gt;</code> | Events to delegate. |
+**Params**
+- source <code>Object</code> - Original event source
+- prefix <code>String</code> - Event prefix for the events the source emits.
+- events <code>Array.&lt;String&gt;</code> - Events to delegate.
 

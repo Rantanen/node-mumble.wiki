@@ -13,10 +13,8 @@
 ### new MumbleInputStream(connection)
 Mumble input stream
 
-
-| Param | Type | Description |
-| --- | --- | --- |
-| connection | <code>MumbleConnection</code> | Mumble connection to write to |
+**Params**
+- connection <code>MumbleConnection</code> - Mumble connection to write to
 
 <a name="MumbleInputStream#close"></a>
 ### mumbleInputStream.close()
@@ -35,10 +33,8 @@ Writes incoming chunks to the voice channel
 This method is called by the WritableStream when data is being written.
 
 **Kind**: instance method of <code>[MumbleInputStream](#MumbleInputStream)</code>  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| chunk | <code>Buffer</code> | The chunk to be written |
-| encoding | <code>String</code> | Not used |
-| callback | <code>function</code> | Callback to signal writing the chunk is done. |
+**Params**
+- chunk <code>Buffer</code> - The chunk to be written
+- encoding <code>String</code> - Not used
+- callback <code>function</code> - Callback to signal writing the chunk is done.
 
