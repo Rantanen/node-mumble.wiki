@@ -7,26 +7,32 @@ Instances should be created with Mumble.connect().
 
 
 * [MumbleWrapper()](#user-content-MumbleWrapper)
-  * [users()](#user-content-MumbleWrapper#users)
-  * [channelById(id)](#user-content-MumbleWrapper#channelById)
-  * [userById(id)](#user-content-MumbleWrapper#userById)
-  * [channelByName(name)](#user-content-MumbleWrapper#channelByName)
-  * [userByName(name)](#user-content-MumbleWrapper#userByName)
-  * [inputStreamForUser(sessionId)](#user-content-MumbleWrapper#inputStreamForUser)
-  * [authenticate(name, password)](#user-content-MumbleWrapper#authenticate)
-  * [sendMessage(name, data)](#user-content-MumbleWrapper#sendMessage)
-  * [outputStream(userid)](#user-content-MumbleWrapper#outputStream)
-  * [inputStream()](#user-content-MumbleWrapper#inputStream)
-  * ~~[joinPath()](#user-content-MumbleWrapper#joinPath)~~
-  * [sendVoice(chunk)](#user-content-MumbleWrapper#sendVoice)
-  * [disconnect()](#user-content-MumbleWrapper#disconnect)
-  * ['message' (message, user, scope)](#user-content-MumbleWrapper#event_message)
+  * _Methods_
+    * [users()](#user-content-MumbleWrapper#users)
+    * [channelById(id)](#user-content-MumbleWrapper#channelById)
+    * [userById(id)](#user-content-MumbleWrapper#userById)
+    * [channelByName(name)](#user-content-MumbleWrapper#channelByName)
+    * [userByName(name)](#user-content-MumbleWrapper#userByName)
+    * [inputStreamForUser(sessionId)](#user-content-MumbleWrapper#inputStreamForUser)
+    * [authenticate(name, password)](#user-content-MumbleWrapper#authenticate)
+    * [sendMessage(name, data)](#user-content-MumbleWrapper#sendMessage)
+    * [outputStream(userid)](#user-content-MumbleWrapper#outputStream)
+    * [inputStream()](#user-content-MumbleWrapper#inputStream)
+    * ~~[joinPath()](#user-content-MumbleWrapper#joinPath)~~
+    * [sendVoice(chunk)](#user-content-MumbleWrapper#sendVoice)
+    * [disconnect()](#user-content-MumbleWrapper#disconnect)
+  * _Events_
+    * ['message' (message, user, scope)](#user-content-MumbleWrapper#event_message)
+    * ['user-connect' (user)](#user-content-MumbleWrapper#event_user-connect)
+    * ['user-*' (user, arguments)](#user-content-MumbleWrapper#event_user-*)
+    * ['channel-create' (channel)](#user-content-MumbleWrapper#event_channel-create)
+    * ['channel-*' (channel, arguments)](#user-content-MumbleWrapper#event_channel-*)
 
 <a name="MumbleWrapper#users"></a>
 ### mumbleWrapper.users()
 Returns all users currently connected to the server.  
 
-**Returns**: <code>Array.&lt;User&gt;</code> - - Users connected to the server  
+**Returns**: <code>Array.&lt;User&gt;</code> - Users connected to the server  
 
 <a name="MumbleWrapper#channelById"></a>
 ### mumbleWrapper.channelById(id)
@@ -35,7 +41,7 @@ Find a specific channel by its channelId.
 **Params**
 - id <code>Number</code> - Channel ID to search for.
 
-**Returns**: <code>Channel</code> - - The channel found or undefined.  
+**Returns**: <code>Channel</code> - The channel found or undefined.  
 
 <a name="MumbleWrapper#userById"></a>
 ### mumbleWrapper.userById(id)
@@ -44,7 +50,7 @@ Find a specific user by their user ID.
 **Params**
 - id <code>Number</code> - The user ID to search for.
 
-**Returns**: <code>User</code> - - The user found or undefined.  
+**Returns**: <code>User</code> - The user found or undefined.  
 
 User ID exists only on registered users. The ID will remain the same between
 different sessions.
@@ -56,7 +62,7 @@ Find a specific channel by its name.
 **Params**
 - name <code>String</code> - Channel name to search for.
 
-**Returns**: <code>Channel</code> - - The channel found or undefined.  
+**Returns**: <code>Channel</code> - The channel found or undefined.  
 
 <a name="MumbleWrapper#userByName"></a>
 ### mumbleWrapper.userByName(name)
@@ -65,7 +71,7 @@ Find a specific user by its name.
 **Params**
 - name <code>String</code> - User name to search for.
 
-**Returns**: <code>User</code> - - The user found or undefined.  
+**Returns**: <code>User</code> - The user found or undefined.  
 
 <a name="MumbleWrapper#inputStreamForUser"></a>
 ### mumbleWrapper.inputStreamForUser(sessionId)
@@ -158,3 +164,57 @@ Emitted when a text message is received.
      through the channel.
 
 
+<a name="MumbleWrapper#event_user-connect"></a>
+### Event: 'user-connect'
+Emitted when a new user connects to the server.  
+
+**Params**
+- user <code>User</code> - The connected user.
+
+
+<a name="MumbleWrapper#event_user-*"></a>
+### Event: 'user-*'
+Emitted for the user events.  
+
+**Params**
+- user <code>User</code> - The user that caused the event.
+- arguments <code>variadic</code> - The original event arguments.
+
+
+The events on the [User](User) objects are available through the Client as
+well. These events can be used to subscribe to the events on all the users
+at the same time.
+
+**Example**  
+```js
+client.on( 'user-move', function( user ) {
+    console.log( 'User ' + user.name + ' moved' );
+});
+```
+<a name="MumbleWrapper#event_channel-create"></a>
+### Event: 'channel-create'
+Emitted when a new channel is created.  
+
+**Params**
+- channel <code>Channel</code> - The new channel.
+
+
+<a name="MumbleWrapper#event_channel-*"></a>
+### Event: 'channel-*'
+Emitted for the channel events.  
+
+**Params**
+- channel <code>Channel</code> - The channel that caused the event.
+- arguments <code>variadic</code> - The original event arguments.
+
+
+The events on the [Channel](Channel) objects are available through the Client as
+well. These events can be used to subscribe to the events on all the channels
+at the same time.
+
+**Example**  
+```js
+client.on( 'channel-move', function( channel ) {
+    console.log( 'Channel ' + channel.name + ' was moved' );
+});
+```
