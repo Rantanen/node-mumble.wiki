@@ -5,6 +5,7 @@ Mumble client API
 Instances should be created with Mumble.connect().
 
 **Kind**: global function  
+**Emits**: <code>[message](#MumbleWrapper#event_message)</code>  
 
 * [MumbleWrapper()](#MumbleWrapper)
   * [.users()](#MumbleWrapper#users) ⇒ <code>Array.&lt;User&gt;</code>
@@ -22,6 +23,7 @@ Instances should be created with Mumble.connect().
   * [.disconnect()](#MumbleWrapper#disconnect)
   * [._userRemove()](#MumbleWrapper#_userRemove)
   * [._wrapEvents(source, prefix, events)](#MumbleWrapper#_wrapEvents)
+  * ["message" (message, user, scope)](#MumbleWrapper#event_message)
 
 <a name="MumbleWrapper#users"></a>
 ### mumbleWrapper.users() ⇒ <code>Array.&lt;User&gt;</code>
@@ -163,4 +165,16 @@ Wraps source events to be emitted from the Wrapper as well.
 - source <code>Object</code> - Original event source
 - prefix <code>String</code> - Event prefix for the events the source emits.
 - events <code>Array.&lt;String&gt;</code> - Events to delegate.
+
+<a name="MumbleWrapper#event_message"></a>
+### "message" (message, user, scope)
+Emitted when a text message is received.
+
+**Kind**: event emitted by <code>[MumbleWrapper](#MumbleWrapper)</code>  
+**Params**
+- message <code>String</code> - The text that was sent.
+- user <code>User</code> - The user who sent the message.
+- scope <code>String</code> - The scope in which the message was received. 'user' if the message was
+     sent directly to the current user or 'channel 'if it was received
+     through the channel.
 
