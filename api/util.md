@@ -14,38 +14,38 @@
 </dd>
 </dl>
 <a name="toVarint"></a>
-## toVarint(Integer) ⇒ <code>Buffer</code>
-Converts a number to Mumble varint
-
-**Kind**: global function  
-**Returns**: <code>Buffer</code> - Varint encoded number  
+## toVarint(Integer)
 **Params**
 - Integer <code>Number</code> - to convert
 
-<a name="fromVarint"></a>
-## fromVarint(Varint) ⇒ <code>Number</code>
-Converts a Mumble varint to an integer
+**Returns**: <code>Buffer</code> - Varint encoded number  
 
-**Kind**: global function  
-**Returns**: <code>Number</code> - Decoded integer  
+Converts a number to Mumble varint
+
+<a name="fromVarint"></a>
+## fromVarint(Varint)
 **Params**
 - Varint <code>Buffer</code> - to convert
 
-<a name="readPermissions"></a>
-## readPermissions(permissionFlags) ⇒ <code>Object</code>
-Read permission flags into an permission object.
+**Returns**: <code>Number</code> - Decoded integer  
 
-**Kind**: global function  
-**Returns**: <code>Object</code> - Permission object with the bit flags decoded.  
+Converts a Mumble varint to an integer
+
+<a name="readPermissions"></a>
+## readPermissions(permissionFlags)
 **Params**
 - permissionFlags <code>Number</code> - Permission bit flags
 
-<a name="writePermissions"></a>
-## writePermissions(permissionObject) ⇒ <code>Number</code>
+**Returns**: <code>Object</code> - Permission object with the bit flags decoded.  
+
 Read permission flags into an permission object.
 
-**Kind**: global function  
-**Returns**: <code>Number</code> - Permission bit flags  
+<a name="writePermissions"></a>
+## writePermissions(permissionObject)
 **Params**
 - permissionObject <code>Object</code> - Permissions object
+
+**Returns**: <code>Number</code> - Permission bit flags  
+
+Read permission flags into an permission object.
 

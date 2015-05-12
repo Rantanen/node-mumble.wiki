@@ -9,242 +9,242 @@
 </dl>
 <a name="MumbleConnection"></a>
 ## MumbleConnection(socket)
-Mumble connection
-
-**Kind**: global function  
 **Params**
 - socket - SSL socket connected to the server.
 
 
-* [MumbleConnection(socket)](#MumbleConnection)
-  * [.initialize()](#MumbleConnection#initialize)
-  * [.authenticate(name)](#MumbleConnection#authenticate)
-  * [.sendMessage(type, data)](#MumbleConnection#sendMessage)
-  * [.outputStream(userSession)](#MumbleConnection#outputStream)
-  * [.inputStream(whisperId)](#MumbleConnection#inputStream)
-  * [.joinPath(url)](#MumbleConnection#joinPath)
-  * [.sendVoice(packet, whisperTarget)](#MumbleConnection#sendVoice)
-  * [.sendVoiceFrame(frame, whisperTarget)](#MumbleConnection#sendVoiceFrame)
-  * [.sendEncodedFrame(packet, whisperTarget)](#MumbleConnection#sendEncodedFrame)
-  * [.disconnect()](#MumbleConnection#disconnect)
-  * [._processData(type, data)](#MumbleConnection#_processData)
-  * [._processMessage(type, msg)](#MumbleConnection#_processMessage)
-  * [._onCodecVersion(msg)](#MumbleConnection#_onCodecVersion)
-  * [._onPing(msg)](#MumbleConnection#_onPing)
-  * [._onChannelState(channelData)](#MumbleConnection#_onChannelState)
-  * [._onUserState(userState)](#MumbleConnection#_onUserState)
-  * [._onServerSync(syncData)](#MumbleConnection#_onServerSync)
-  * [._onReject(reject)](#MumbleConnection#_onReject)
-  * [._onUDPTunnel(data)](#MumbleConnection#_onUDPTunnel)
-  * [._processAudio()](#MumbleConnection#_processAudio)
-  * [._dequeueFrames()](#MumbleConnection#_dequeueFrames)
-  * [._mix(decoded)](#MumbleConnection#_mix) ⇒ <code>Buffer</code>
-  * [._waitForPrefix()](#MumbleConnection#_waitForPrefix)
-  * [._ping()](#MumbleConnection#_ping)
-  * [._findChannel(parentId, name, caseInsensitive)](#MumbleConnection#_findChannel)
+Mumble connection
+
+
+* [MumbleConnection(socket)](#user-content-MumbleConnection)
+  * [initialize()](#user-content-MumbleConnection#initialize)
+  * [authenticate(name)](#user-content-MumbleConnection#authenticate)
+  * [sendMessage(type, data)](#user-content-MumbleConnection#sendMessage)
+  * [outputStream(userSession)](#user-content-MumbleConnection#outputStream)
+  * [inputStream(whisperId)](#user-content-MumbleConnection#inputStream)
+  * [joinPath(url)](#user-content-MumbleConnection#joinPath)
+  * [sendVoice(packet, whisperTarget)](#user-content-MumbleConnection#sendVoice)
+  * [sendVoiceFrame(frame, whisperTarget)](#user-content-MumbleConnection#sendVoiceFrame)
+  * [sendEncodedFrame(packet, whisperTarget)](#user-content-MumbleConnection#sendEncodedFrame)
+  * [disconnect()](#user-content-MumbleConnection#disconnect)
+  * [_processData(type, data)](#user-content-MumbleConnection#_processData)
+  * [_processMessage(type, msg)](#user-content-MumbleConnection#_processMessage)
+  * [_onCodecVersion(msg)](#user-content-MumbleConnection#_onCodecVersion)
+  * [_onPing(msg)](#user-content-MumbleConnection#_onPing)
+  * [_onChannelState(channelData)](#user-content-MumbleConnection#_onChannelState)
+  * [_onUserState(userState)](#user-content-MumbleConnection#_onUserState)
+  * [_onServerSync(syncData)](#user-content-MumbleConnection#_onServerSync)
+  * [_onReject(reject)](#user-content-MumbleConnection#_onReject)
+  * [_onUDPTunnel(data)](#user-content-MumbleConnection#_onUDPTunnel)
+  * [_processAudio()](#user-content-MumbleConnection#_processAudio)
+  * [_dequeueFrames()](#user-content-MumbleConnection#_dequeueFrames)
+  * [_mix(decoded)](#user-content-MumbleConnection#_mix)
+  * [_waitForPrefix()](#user-content-MumbleConnection#_waitForPrefix)
+  * [_ping()](#user-content-MumbleConnection#_ping)
+  * [_findChannel(parentId, name, caseInsensitive)](#user-content-MumbleConnection#_findChannel)
 
 <a name="MumbleConnection#initialize"></a>
 ### mumbleConnection.initialize()
+
 Send the static init information
 
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 <a name="MumbleConnection#authenticate"></a>
 ### mumbleConnection.authenticate(name)
-Authenticate the user
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - name - Username
 
+
+Authenticate the user
+
 <a name="MumbleConnection#sendMessage"></a>
 ### mumbleConnection.sendMessage(type, data)
-Send a protocol message
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - type - Message type ID
 - data - Message data
 
+
+Send a protocol message
+
 <a name="MumbleConnection#outputStream"></a>
 ### mumbleConnection.outputStream(userSession)
-Returns a new output stream for audio.
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - userSession - int
      Optional user session ID. If omitted the output stream will receive
      the mixed audio output for all users.
 
+
+Returns a new output stream for audio.
+
 <a name="MumbleConnection#inputStream"></a>
 ### mumbleConnection.inputStream(whisperId)
-Returns a new input stream for audio.
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - whisperId <code>Number</code> - Optional whisper group ID.
 
+
+Returns a new input stream for audio.
+
 <a name="MumbleConnection#joinPath"></a>
 ### mumbleConnection.joinPath(url)
-Join a channel specified by a Mumble URL
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - url - Mumble URL
 
+
+Join a channel specified by a Mumble URL
+
 <a name="MumbleConnection#sendVoice"></a>
 ### mumbleConnection.sendVoice(packet, whisperTarget)
+**Params**
+- packet <code>Buffer</code> - PCM audio data in 16bit unsigned LE format.
+- whisperTarget <code>Number</code> - Optional whisper target ID.
+
+
 Send voice data to the server.
 
 TODO: Add a flush timeout to flush remaining audio data if
       the buffer contains remnant data.
 
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-**Params**
-- packet <code>Buffer</code> - PCM audio data in 16bit unsigned LE format.
-- whisperTarget <code>Number</code> - Optional whisper target ID.
-
 <a name="MumbleConnection#sendVoiceFrame"></a>
 ### mumbleConnection.sendVoiceFrame(frame, whisperTarget)
-Send a voice frame.
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - frame <code>Buffer</code> - Voice frame.
        The buffer must be the size of a one frame.
        Use sendVoice to send arbitrary length buffers.
 - whisperTarget <code>Number</code> - Optional whisper target ID.
 
+
+Send a voice frame.
+
 <a name="MumbleConnection#sendEncodedFrame"></a>
 ### mumbleConnection.sendEncodedFrame(packet, whisperTarget)
-Send encoded voice frames.
-
-TODO: Support packet array for multiple frames within one audio packet.
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - packet <code>Buffer</code> - Encoded frame.
 - whisperTarget <code>Number</code> - Optional whisper target ID.
 
+
+Send encoded voice frames.
+
+TODO: Support packet array for multiple frames within one audio packet.
+
 <a name="MumbleConnection#disconnect"></a>
 ### mumbleConnection.disconnect()
+
 Disconnects the client from Mumble
 
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 <a name="MumbleConnection#_processData"></a>
 ### mumbleConnection._processData(type, data)
-Process incoming message
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - type - Message type ID
 - data - Message data
 
+
+Process incoming message
+
 <a name="MumbleConnection#_processMessage"></a>
 ### mumbleConnection._processMessage(type, msg)
-Process incoming protobuf message
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - type - Message type ID
 - msg - Message
 
+
+Process incoming protobuf message
+
 <a name="MumbleConnection#_onCodecVersion"></a>
 ### mumbleConnection._onCodecVersion(msg)
-Handle codecVersion message
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - msg - Codec message
 
+
+Handle codecVersion message
+
 <a name="MumbleConnection#_onPing"></a>
 ### mumbleConnection._onPing(msg)
-Handle ping message
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - msg - Ping message
 
+
+Handle ping message
+
 <a name="MumbleConnection#_onChannelState"></a>
 ### mumbleConnection._onChannelState(channelData)
-Handle channel state message
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - channelData - Channel state message
 
+
+Handle channel state message
+
 <a name="MumbleConnection#_onUserState"></a>
 ### mumbleConnection._onUserState(userState)
-Handle user state message
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - userState - User state message
 
+
+Handle user state message
+
 <a name="MumbleConnection#_onServerSync"></a>
 ### mumbleConnection._onServerSync(syncData)
-Handle server sync message
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - syncData - Server sync message
 
+
+Handle server sync message
+
 <a name="MumbleConnection#_onReject"></a>
 ### mumbleConnection._onReject(reject)
-Handle the reject message
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - reject - Reject message
 
+
+Handle the reject message
+
 <a name="MumbleConnection#_onUDPTunnel"></a>
 ### mumbleConnection._onUDPTunnel(data)
-Handle incoming voice data
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - data - Voice packet
 
+
+Handle incoming voice data
+
 <a name="MumbleConnection#_processAudio"></a>
 ### mumbleConnection._processAudio()
+
 Processes the incoming audio queue
 
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 <a name="MumbleConnection#_dequeueFrames"></a>
 ### mumbleConnection._dequeueFrames()
+
 Dequeue the next frames for each user from the Jitterbuffer
 
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 <a name="MumbleConnection#_mix"></a>
-### mumbleConnection._mix(decoded) ⇒ <code>Buffer</code>
-Mix a punch of different audio buffers into one
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
-**Returns**: <code>Buffer</code> - Mixed audio sample buffer  
+### mumbleConnection._mix(decoded)
 **Params**
 - decoded <code>Buffer</code> - Decoded audio sample buffers
 
+**Returns**: <code>Buffer</code> - Mixed audio sample buffer  
+
+Mix a punch of different audio buffers into one
+
 <a name="MumbleConnection#_waitForPrefix"></a>
 ### mumbleConnection._waitForPrefix()
+
 Wait for a prefix on the TCP socket
 
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 <a name="MumbleConnection#_ping"></a>
 ### mumbleConnection._ping()
+
 Send the ping message
 
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 <a name="MumbleConnection#_findChannel"></a>
 ### mumbleConnection._findChannel(parentId, name, caseInsensitive)
-Look up a channel by channel name under a parent
-
-**Kind**: instance method of <code>[MumbleConnection](#MumbleConnection)</code>  
 **Params**
 - parentId - Parent channel ID
 - name - Channel name to be looked up
 - caseInsensitive - true to perform case insensitive name comparison
 
+
+Look up a channel by channel name under a parent
+
 <a name="encodeVersion"></a>
 ## encodeVersion()
+
 Encodes the version to an uint8 that can be sent to the server for version-exchange
 
-**Kind**: global function  
