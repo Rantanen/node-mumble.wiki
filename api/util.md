@@ -8,6 +8,17 @@
 <dd></dd>
 <dt><a href="#writePermissions">writePermissions(permissionObject)</a> ⇒ <code>Number</code></dt>
 <dd></dd>
+<dt><a href="#applyGain">applyGain(frame, gain)</a></dt>
+<dd><p>Applies gain to the audio rame.</p>
+</dd>
+<dt><a href="#downmixChannels">downmixChannels(frame, channels)</a></dt>
+<dd><p>Downmixes multi-channel frame to mono.</p>
+</dd>
+<dt><a href="#resample">resample(frame, sourceRate, targetRate)</a></dt>
+<dd><p>The resampling is done by duplicating samples every now and then so it&#39;s not
+the best quality. Also the source/target rate conversion must result in a
+whole number of samples for the frame size.</p>
+</dd>
 </dl>
 <a name="toVarint"></a>
 ## toVarint(Integer)
@@ -46,4 +57,36 @@ Write permission flags into an permission object.
 - permissionObject <code>Object</code> - Permissions object
 
 **Returns**: <code>Number</code> - Permission bit flags  
+
+<a name="applyGain"></a>
+## applyGain(frame, gain)
+**Params**
+- frame <code>Buffer</code> - Audio frame with 16-bit samples.
+- gain <code>Number</code> - Multiplier for each sample.
+
+
+Applies gain to the audio rame.
+
+<a name="downmixChannels"></a>
+## downmixChannels(frame, channels)
+**Params**
+- frame <code>Buffer</code> - Multi-channel audio frame.
+- channels <code>Number</code> - Number of channels.
+
+
+Downmixes multi-channel frame to mono.
+
+<a name="resample"></a>
+## resample(frame, sourceRate, targetRate)
+Resamples the frame.  
+
+**Params**
+- frame <code>Buffer</code> - Original frame
+- sourceRate <code>Number</code> - Original sample rate
+- targetRate <code>Number</code> - Target sample rate
+
+
+The resampling is done by duplicating samples every now and then so it's not
+the best quality. Also the source/target rate conversion must result in a
+whole number of samples for the frame size.
 

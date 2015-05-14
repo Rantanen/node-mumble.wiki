@@ -12,8 +12,8 @@ Instances should be created with Mumble.connect().
     * [channelById(id)](#user-content-MumbleClient#channelById)
     * [channelByName(name)](#user-content-MumbleClient#channelByName)
     * [disconnect()](#user-content-MumbleClient#disconnect)
-    * [inputStream()](#user-content-MumbleClient#inputStream)
-    * [inputStreamForUser(sessionId)](#user-content-MumbleClient#inputStreamForUser)
+    * [inputStream(options)](#user-content-MumbleClient#inputStream)
+    * [inputStreamForUser(sessionId, options)](#user-content-MumbleClient#inputStreamForUser)
     * ~~[joinPath()](#user-content-MumbleClient#joinPath)~~
     * [outputStream(userid)](#user-content-MumbleClient#outputStream)
     * [sendMessage(message)](#user-content-MumbleClient#sendMessage)
@@ -73,19 +73,24 @@ Disconnects the client.
 
 
 <a name="MumbleClient#inputStream"></a>
-### mumbleClient.inputStream()
+### mumbleClient.inputStream(options)
 Retrieves an audio input stream.  
+
+**Params**
+- options <code>Object</code> - Input stream options.
 
 **Returns**: <code>MumbleInputSTream</code> - -
      Input stream for streaming audio to the server.  
 
 <a name="MumbleClient#inputStreamForUser"></a>
-### mumbleClient.inputStreamForUser(sessionId)
+### mumbleClient.inputStreamForUser(sessionId, options)
 Allocates an input stream for a specific user session  
 
 **Params**
 - sessionId <code>Number</code> | <code>Array</code> - Single user session ID or an array of those.
+- options <code>Object</code> - Input stream options.
 
+**Returns**: <code>MumbleInputStream</code> - Input stream  
 
 <a name="MumbleClient#joinPath"></a>
 ### ~~mumbleClient.joinPath()~~

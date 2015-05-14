@@ -22,7 +22,7 @@ Mumble connection
     * [authenticate(name)](#user-content-MumbleConnection#authenticate)
     * [disconnect()](#user-content-MumbleConnection#disconnect)
     * [initialize()](#user-content-MumbleConnection#initialize)
-    * [inputStream(whisperId)](#user-content-MumbleConnection#inputStream)
+    * [inputStream(options)](#user-content-MumbleConnection#inputStream)
     * [joinPath(url)](#user-content-MumbleConnection#joinPath)
     * [outputStream(userSession)](#user-content-MumbleConnection#outputStream)
     * [sendEncodedFrame(packet, whisperTarget)](#user-content-MumbleConnection#sendEncodedFrame)
@@ -57,9 +57,9 @@ Disconnects the client from Mumble
 Send the static init information
 
 <a name="MumbleConnection#inputStream"></a>
-### mumbleConnection.inputStream(whisperId)
+### mumbleConnection.inputStream(options)
 **Params**
-- whisperId <code>Number</code> - Optional whisper group ID.
+- options <code>Object</code> - Input stream options
 
 
 Returns a new input stream for audio.
