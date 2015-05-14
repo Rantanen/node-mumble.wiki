@@ -25,7 +25,7 @@ Instances should be created with Mumble.connect().
     * [connection](#user-content-MumbleWrapper#connection)
     * [ready](#user-content-MumbleWrapper#ready)
     * [rootChannel](#user-content-MumbleWrapper#rootChannel)
-    * [User](#user-content-MumbleWrapper#User)
+    * [user](#user-content-MumbleWrapper#user)
   * _Events_
     * ['channel-*' (channel, ...arguments)](#user-content-MumbleWrapper#event_channel-*)
     * ['channel-create' (channel)](#user-content-MumbleWrapper#event_channel-create)
@@ -179,8 +179,8 @@ processed and the initial ping has been received.
 The server root channel.  
 
 
-<a name="MumbleWrapper#User"></a>
-### mumbleWrapper.User
+<a name="MumbleWrapper#user"></a>
+### mumbleWrapper.user
 The current user.  
 
 
