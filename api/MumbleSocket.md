@@ -4,11 +4,11 @@
 
 
 * [MumbleSocket](#user-content-MumbleSocket)
-  * [new MumbleSocket(socket)](#user-content-new_MumbleSocket_new)
-  * [receiveData(data)](#user-content-MumbleSocket#receiveData)
-  * [read(length, callback)](#user-content-MumbleSocket#read)
-  * [write(buffer)](#user-content-MumbleSocket#write)
-  * [end()](#user-content-MumbleSocket#end)
+  * _Methods_
+    * [end()](#user-content-MumbleSocket#end)
+    * [read(length, callback)](#user-content-MumbleSocket#read)
+    * [receiveData(data)](#user-content-MumbleSocket#receiveData)
+    * [write(buffer)](#user-content-MumbleSocket#write)
 
 <a name="new_MumbleSocket_new"></a>
 ### new MumbleSocket(socket)
@@ -19,13 +19,10 @@
 
 Mumble network protocol wrapper for an SSL socket
 
-<a name="MumbleSocket#receiveData"></a>
-### mumbleSocket.receiveData(data)
-**Params**
-- data <code>Buffer</code> - Incoming data buffer
+<a name="MumbleSocket#end"></a>
+### mumbleSocket.end()
 
-
-Handle incoming data from the socket
+Close the socket
 
 <a name="MumbleSocket#read"></a>
 ### mumbleSocket.read(length, callback)
@@ -36,6 +33,14 @@ Handle incoming data from the socket
 
 Queue a reader callback for incoming data.
 
+<a name="MumbleSocket#receiveData"></a>
+### mumbleSocket.receiveData(data)
+**Params**
+- data <code>Buffer</code> - Incoming data buffer
+
+
+Handle incoming data from the socket
+
 <a name="MumbleSocket#write"></a>
 ### mumbleSocket.write(buffer)
 **Params**
@@ -43,9 +48,4 @@ Queue a reader callback for incoming data.
 
 
 Write message into the socket
-
-<a name="MumbleSocket#end"></a>
-### mumbleSocket.end()
-
-Close the socket
 

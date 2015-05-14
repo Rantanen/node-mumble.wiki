@@ -4,10 +4,10 @@
 
 
 * [MumbleInputStream](#user-content-MumbleInputStream)
-  * [new MumbleInputStream(connection)](#user-content-new_MumbleInputStream_new)
-  * [close()](#user-content-MumbleInputStream#close)
-  * [_processBuffer()](#user-content-MumbleInputStream#_processBuffer)
-  * [_write(chunk, encoding, callback)](#user-content-MumbleInputStream#_write)
+  * _Methods_
+    * [_processBuffer()](#user-content-MumbleInputStream#_processBuffer)
+    * [_write(chunk, encoding, callback)](#user-content-MumbleInputStream#_write)
+    * [close()](#user-content-MumbleInputStream#close)
 
 <a name="new_MumbleInputStream_new"></a>
 ### new MumbleInputStream(connection)
@@ -16,11 +16,6 @@
 
 
 Mumble input stream
-
-<a name="MumbleInputStream#close"></a>
-### mumbleInputStream.close()
-
-Closes the stream
 
 <a name="MumbleInputStream#_processBuffer"></a>
 ### mumbleInputStream._processBuffer()
@@ -38,4 +33,9 @@ Processes the frameQueue by sending frames to the connection
 Writes incoming chunks to the voice channel
 
 This method is called by the WritableStream when data is being written.
+
+<a name="MumbleInputStream#close"></a>
+### mumbleInputStream.close()
+
+Closes the stream
 

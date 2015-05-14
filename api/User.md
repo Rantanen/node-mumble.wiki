@@ -6,20 +6,51 @@ Single user on the server.
 
 * [User()](#user-content-User)
   * _Methods_
-    * [moveToChannel(channel)](#user-content-User#moveToChannel)
-    * [sendMessage(message)](#user-content-User#sendMessage)
-    * [outputStream([noEmptyFrames])](#user-content-User#outputStream)
-    * [inputStream()](#user-content-User#inputStream)
-    * [canTalk()](#user-content-User#canTalk)
     * [canHear()](#user-content-User#canHear)
+    * [canTalk()](#user-content-User#canTalk)
+    * [inputStream()](#user-content-User#inputStream)
+    * [moveToChannel(channel)](#user-content-User#moveToChannel)
+    * [outputStream([noEmptyFrames])](#user-content-User#outputStream)
+    * [sendMessage(message)](#user-content-User#sendMessage)
+  * _Properties_
+    * [channel](#user-content-User#channel)
+    * [deaf](#user-content-User#deaf)
+    * [hash](#user-content-User#hash)
+    * [id](#user-content-User#id)
+    * [mute](#user-content-User#mute)
+    * [name](#user-content-User#name)
+    * [prioritySpeaker](#user-content-User#prioritySpeaker)
+    * [recording](#user-content-User#recording)
+    * [selfDeaf](#user-content-User#selfDeaf)
+    * [selfMute](#user-content-User#selfMute)
+    * [session](#user-content-User#session)
+    * [suppress](#user-content-User#suppress)
   * _Events_
     * ['disconnect'](#user-content-User#event_disconnect)
     * ['mute' (status)](#user-content-User#event_mute)
-    * ['self-mute' (status)](#user-content-User#event_self-mute)
-    * ['self-deaf' (status)](#user-content-User#event_self-deaf)
-    * ['suppress' (status)](#user-content-User#event_suppress)
-    * ['recording' (status)](#user-content-User#event_recording)
     * ['priority-speaker' (status)](#user-content-User#event_priority-speaker)
+    * ['recording' (status)](#user-content-User#event_recording)
+    * ['self-deaf' (status)](#user-content-User#event_self-deaf)
+    * ['self-mute' (status)](#user-content-User#event_self-mute)
+    * ['suppress' (status)](#user-content-User#event_suppress)
+
+<a name="User#canHear"></a>
+### user.canHear()
+Checks whether the user can hear other people.  
+
+**Returns**: <code>Boolean</code> - True if the user can hear.  
+
+<a name="User#canTalk"></a>
+### user.canTalk()
+Checks whether the user can talk or not.  
+
+**Returns**: <code>Boolean</code> - True if the user can talk.  
+
+<a name="User#inputStream"></a>
+### user.inputStream()
+Returns an input stream for sending audio to the user.  
+
+**Returns**: <code>MumbleInputStream</code> - Input stream.  
 
 <a name="User#moveToChannel"></a>
 ### user.moveToChannel(channel)
@@ -27,14 +58,6 @@ Moves the user to a channel
 
 **Params**
 - channel <code>Channel</code> | <code>String</code> - Channel name or a channel object
-
-
-<a name="User#sendMessage"></a>
-### user.sendMessage(message)
-Sends a message to the user.  
-
-**Params**
-- message <code>String</code> - The message to send.
 
 
 <a name="User#outputStream"></a>
@@ -48,23 +71,85 @@ Returns an output stream for listening to the user audio.
 
 **Returns**: <code>MumbleOutputStream</code> - Output stream.  
 
-<a name="User#inputStream"></a>
-### user.inputStream()
-Returns an input stream for sending audio to the user.  
+<a name="User#sendMessage"></a>
+### user.sendMessage(message)
+Sends a message to the user.  
 
-**Returns**: <code>MumbleInputStream</code> - Input stream.  
+**Params**
+- message <code>String</code> - The message to send.
 
-<a name="User#canTalk"></a>
-### user.canTalk()
-Checks whether the user can talk or not.  
 
-**Returns**: <code>Boolean</code> - True if the user can talk.  
+<a name="User#channel"></a>
+### user.channel
+User&#x27;s current channel.  
 
-<a name="User#canHear"></a>
-### user.canHear()
-Checks whether the user can hear other people.  
 
-**Returns**: <code>Boolean</code> - True if the user can hear.  
+<a name="User#deaf"></a>
+### user.deaf
+_true_ when the user is deafened by an admin.  
+
+
+<a name="User#hash"></a>
+### user.hash
+The hash of the user certificate  
+
+
+<a name="User#id"></a>
+### user.id
+User ID  
+
+**See**: User#session  
+
+User ID is specified only for users who are registered on the server.
+The user ID won't change when the user reconnects.
+
+<a name="User#mute"></a>
+### user.mute
+_true_ when the user is muted by an admin.  
+
+
+<a name="User#name"></a>
+### user.name
+User name  
+
+
+<a name="User#prioritySpeaker"></a>
+### user.prioritySpeaker
+_true_ when the user is a priority speaker.  
+
+
+<a name="User#recording"></a>
+### user.recording
+_true_ when the user is recording the conversation.  
+
+
+<a name="User#selfDeaf"></a>
+### user.selfDeaf
+_true_ when the user has deafened themselves.  
+
+
+<a name="User#selfMute"></a>
+### user.selfMute
+_true_ when the user has muted themselves.  
+
+
+<a name="User#session"></a>
+### user.session
+Session ID  
+
+**See**: User#id  
+
+Session ID is present for all users. The ID specifies the current user
+session and will change when the user reconnects.
+
+<a name="User#suppress"></a>
+### user.suppress
+_true_ when the user is suppressed due to lack of
+permissions.  
+
+
+The user will be suppressed by the server if they don't have permissions
+to speak on the current channel.
 
 <a name="User#event_disconnect"></a>
 ### Event: 'disconnect'
@@ -83,35 +168,16 @@ Emitted when the user is muted or unmuted by the server.
 
 Also available through the client `user-mute´ event.
 
-<a name="User#event_self-mute"></a>
-### Event: 'self-mute'
-Emitted when the user mutes or unmutes themselves.  
+<a name="User#event_priority-speaker"></a>
+### Event: 'priority-speaker'
+Emitted when the user gains or loses priority speaker status.  
 
 **Params**
-- status <code>Boolean</code> - True when the user mutes themselves. False when unmuting.
+- status <code>Boolean</code> - True when the user gains priority speaker status. False when they lose
+     it.
 
 
-Also available through the client `user-self-mute´ event.
-
-<a name="User#event_self-deaf"></a>
-### Event: 'self-deaf'
-Emitted when the user deafens or undeafens themselves.  
-
-**Params**
-- status <code>Boolean</code> - True when the user deafens themselves. False when undeafening.
-
-
-Also available through the client `user-self-deaf´ event.
-
-<a name="User#event_suppress"></a>
-### Event: 'suppress'
-Emitted when the user is suppressed or unsuppressed.  
-
-**Params**
-- status <code>Boolean</code> - True when the user is suppressed. False when unsuppressed.
-
-
-Also available through the client `user-suppress´ event.
+Also available through the client `user-priority-speaker´ event.
 
 <a name="User#event_recording"></a>
 ### Event: 'recording'
@@ -123,14 +189,33 @@ Emitted when the user starts or stops recording.
 
 Also available through the client `user-recording´ event.
 
-<a name="User#event_priority-speaker"></a>
-### Event: 'priority-speaker'
-Emitted when the user gains or loses priority speaker status.  
+<a name="User#event_self-deaf"></a>
+### Event: 'self-deaf'
+Emitted when the user deafens or undeafens themselves.  
 
 **Params**
-- status <code>Boolean</code> - True when the user gains priority speaker status. False when they lose
-     it.
+- status <code>Boolean</code> - True when the user deafens themselves. False when undeafening.
 
 
-Also available through the client `user-priority-speaker´ event.
+Also available through the client `user-self-deaf´ event.
+
+<a name="User#event_self-mute"></a>
+### Event: 'self-mute'
+Emitted when the user mutes or unmutes themselves.  
+
+**Params**
+- status <code>Boolean</code> - True when the user mutes themselves. False when unmuting.
+
+
+Also available through the client `user-self-mute´ event.
+
+<a name="User#event_suppress"></a>
+### Event: 'suppress'
+Emitted when the user is suppressed or unsuppressed.  
+
+**Params**
+- status <code>Boolean</code> - True when the user is suppressed. False when unsuppressed.
+
+
+Also available through the client `user-suppress´ event.
 

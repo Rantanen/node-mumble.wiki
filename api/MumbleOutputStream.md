@@ -4,10 +4,10 @@
 
 
 * [MumbleOutputStream](#user-content-MumbleOutputStream)
-  * [new MumbleOutputStream(connection)](#user-content-new_MumbleOutputStream_new)
-  * [close()](#user-content-MumbleOutputStream#close)
-  * [_addAudio(session, sequence, audioFrame)](#user-content-MumbleOutputStream#_addAudio)
-  * [_read(size)](#user-content-MumbleOutputStream#_read)
+  * _Methods_
+    * [_addAudio(session, sequence, audioFrame)](#user-content-MumbleOutputStream#_addAudio)
+    * [_read(size)](#user-content-MumbleOutputStream#_read)
+    * [close()](#user-content-MumbleOutputStream#close)
 
 <a name="new_MumbleOutputStream_new"></a>
 ### new MumbleOutputStream(connection)
@@ -16,11 +16,6 @@
 
 
 Mumble output stream
-
-<a name="MumbleOutputStream#close"></a>
-### mumbleOutputStream.close()
-
-Closes the stream
 
 <a name="MumbleOutputStream#_addAudio"></a>
 ### mumbleOutputStream._addAudio(session, sequence, audioFrame)
@@ -43,4 +38,9 @@ This method is used internally
 ReadableStream _read implementation
 
 This method is called by the ReadableStream when it requests more data.
+
+<a name="MumbleOutputStream#close"></a>
+### mumbleOutputStream.close()
+
+Closes the stream
 
