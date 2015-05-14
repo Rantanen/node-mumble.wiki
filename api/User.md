@@ -27,6 +27,7 @@ Single user on the server.
     * [suppress](#user-content-User#suppress)
   * _Events_
     * ['disconnect'](#user-content-User#event_disconnect)
+    * ['move' (oldChannel, newChannel, actor)](#user-content-User#event_move)
     * ['mute' (status)](#user-content-User#event_mute)
     * ['priority-speaker' (status)](#user-content-User#event_priority-speaker)
     * ['recording' (status)](#user-content-User#event_recording)
@@ -156,7 +157,17 @@ to speak on the current channel.
 Emitted when the user disconnects  
 
 
-Also available through the client `user-disconnect´ event.
+Also available through the client `user-disconnect` event.
+
+<a name="User#event_move"></a>
+### Event: 'move'
+Emitted when the user moves between channels.  
+
+**Params**
+- oldChannel <code>Channel</code> - The channel where the user was moved from.
+- newChannel <code>Channel</code> - The channel where the user was moved to.
+- actor <code>[User](#User)</code> - The user who moved the channel or undefined for server.
+
 
 <a name="User#event_mute"></a>
 ### Event: 'mute'
@@ -166,7 +177,7 @@ Emitted when the user is muted or unmuted by the server.
 - status <code>Boolean</code> - True when the user is muted, false when unmuted.
 
 
-Also available through the client `user-mute´ event.
+Also available through the client `user-mute` event.
 
 <a name="User#event_priority-speaker"></a>
 ### Event: 'priority-speaker'
@@ -177,7 +188,7 @@ Emitted when the user gains or loses priority speaker status.
      it.
 
 
-Also available through the client `user-priority-speaker´ event.
+Also available through the client `user-priority-speaker` event.
 
 <a name="User#event_recording"></a>
 ### Event: 'recording'
@@ -187,7 +198,7 @@ Emitted when the user starts or stops recording.
 - status <code>Boolean</code> - True when the user starts recording. False when they stop.
 
 
-Also available through the client `user-recording´ event.
+Also available through the client `user-recording` event.
 
 <a name="User#event_self-deaf"></a>
 ### Event: 'self-deaf'
@@ -197,7 +208,7 @@ Emitted when the user deafens or undeafens themselves.
 - status <code>Boolean</code> - True when the user deafens themselves. False when undeafening.
 
 
-Also available through the client `user-self-deaf´ event.
+Also available through the client `user-self-deaf` event.
 
 <a name="User#event_self-mute"></a>
 ### Event: 'self-mute'
@@ -207,7 +218,7 @@ Emitted when the user mutes or unmutes themselves.
 - status <code>Boolean</code> - True when the user mutes themselves. False when unmuting.
 
 
-Also available through the client `user-self-mute´ event.
+Also available through the client `user-self-mute` event.
 
 <a name="User#event_suppress"></a>
 ### Event: 'suppress'
@@ -217,5 +228,5 @@ Emitted when the user is suppressed or unsuppressed.
 - status <code>Boolean</code> - True when the user is suppressed. False when unsuppressed.
 
 
-Also available through the client `user-suppress´ event.
+Also available through the client `user-suppress` event.
 

@@ -16,10 +16,11 @@ Instances should be created with Mumble.connect().
     * [inputStreamForUser(sessionId)](#user-content-MumbleWrapper#inputStreamForUser)
     * ~~[joinPath()](#user-content-MumbleWrapper#joinPath)~~
     * [outputStream(userid)](#user-content-MumbleWrapper#outputStream)
-    * [sendMessage(name, data)](#user-content-MumbleWrapper#sendMessage)
+    * [sendMessage(message)](#user-content-MumbleWrapper#sendMessage)
     * [sendVoice(chunk)](#user-content-MumbleWrapper#sendVoice)
     * [userById(id)](#user-content-MumbleWrapper#userById)
     * [userByName(name)](#user-content-MumbleWrapper#userByName)
+    * [userBySession(id)](#user-content-MumbleWrapper#userBySession)
     * [users()](#user-content-MumbleWrapper#users)
   * _Properties_
     * [connection](#user-content-MumbleWrapper#connection)
@@ -105,20 +106,17 @@ Retrieves an audio output stream.
      Output stream that can be used to stream the audio out.  
 
 <a name="MumbleWrapper#sendMessage"></a>
-### mumbleWrapper.sendMessage(name, data)
-Sends a raw Mumble protocol message to the server.  
+### mumbleWrapper.sendMessage(message)
+Sends a text message to recipients.  
 
 **Params**
-- name <code>String</code> - Protocol buffer message name.
-     Reference mumble protocol buffer documentation:
-     https://github.com/mumble-voip/mumble/blob/master/src/Mumble.proto
-- data <code>Object</code> - JavaScript object representation of the protocol buffer message to
-     serialize.
+- message <code>String</code> - The text to send.
+  - .session <code>Array.&lt;Number&gt;</code> - Session IDs of target users.
+  - .channelId <code>Array.&lt;Number&gt;</code> - Channel IDs of target channels.
 
 
-Serializes and sends a protocol buffer message to the Mumble server. This
-method can be used to invoke functionality not otherwise exposed by the API.
-Shouldn't be needed for most operations.
+Previously a method with the same name was used to send raw Mumble protocol
+messages.  Use [MumbleConnection#sendMessage](MumbleConnection#sendMessage) for that now.
 
 <a name="MumbleWrapper#sendVoice"></a>
 ### mumbleWrapper.sendVoice(chunk)
@@ -150,6 +148,17 @@ Find a specific user by its name.
 - name <code>String</code> - User name to search for.
 
 **Returns**: <code>User</code> - The user found or undefined.  
+
+<a name="MumbleWrapper#userBySession"></a>
+### mumbleWrapper.userBySession(id)
+Find a specific user by their session ID.  
+
+**Params**
+- id <code>Number</code> - The session ID to search for.
+
+**Returns**: <code>User</code> - The user found or undefined.  
+
+Every connected user has a session ID. The ID identifies the current connection and will change when the user reconnects.
 
 <a name="MumbleWrapper#users"></a>
 ### mumbleWrapper.users()
