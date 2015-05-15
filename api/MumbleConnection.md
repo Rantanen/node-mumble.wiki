@@ -25,10 +25,10 @@ Mumble connection
     * [inputStream(options)](#user-content-MumbleConnection#inputStream)
     * [joinPath(url)](#user-content-MumbleConnection#joinPath)
     * [outputStream(userSession)](#user-content-MumbleConnection#outputStream)
-    * [sendEncodedFrame(packet, whisperTarget)](#user-content-MumbleConnection#sendEncodedFrame)
+    * [sendEncodedFrame(packet, codec, [whisperTarget], [voiceSequence])](#user-content-MumbleConnection#sendEncodedFrame)
     * [sendMessage(type, data)](#user-content-MumbleConnection#sendMessage)
     * [sendVoice(packet, whisperTarget)](#user-content-MumbleConnection#sendVoice)
-    * [sendVoiceFrame(frame, whisperTarget)](#user-content-MumbleConnection#sendVoiceFrame)
+    * [sendVoiceFrame(frame, [whisperTarget], [voiceSequence])](#user-content-MumbleConnection#sendVoiceFrame)
 
 <a name="MumbleConnection#_onServerSync"></a>
 ### mumbleConnection._onServerSync(syncData)
@@ -83,15 +83,16 @@ Join a channel specified by a Mumble URL
 Returns a new output stream for audio.
 
 <a name="MumbleConnection#sendEncodedFrame"></a>
-### mumbleConnection.sendEncodedFrame(packet, whisperTarget)
+### mumbleConnection.sendEncodedFrame(packet, codec, [whisperTarget], [voiceSequence])
+Send encoded voice frames.  
+
 **Params**
 - packet <code>Buffer</code> - Encoded frame.
-- whisperTarget <code>Number</code> - Optional whisper target ID.
+- codec <code>Number</code> - Audio codec number for the packets.
+- [whisperTarget] <code>Number</code> - Optional whisper target ID. Defaults to null.
+- [voiceSequence] <code>Number</code> - Voice packet sequence number. Required when multiplexing several audio
+     streams to different users.
 
-
-Send encoded voice frames.
-
-TODO: Support packet array for multiple frames within one audio packet.
 
 <a name="MumbleConnection#sendMessage"></a>
 ### mumbleConnection.sendMessage(type, data)
@@ -115,15 +116,17 @@ TODO: Add a flush timeout to flush remaining audio data if
       the buffer contains remnant data.
 
 <a name="MumbleConnection#sendVoiceFrame"></a>
-### mumbleConnection.sendVoiceFrame(frame, whisperTarget)
+### mumbleConnection.sendVoiceFrame(frame, [whisperTarget], [voiceSequence])
+Send a voice frame.  
+
 **Params**
 - frame <code>Buffer</code> - Voice frame.
-       The buffer must be the size of a one frame.
-       Use sendVoice to send arbitrary length buffers.
-- whisperTarget <code>Number</code> - Optional whisper target ID.
+     The buffer must be the size of a one frame.
+     Use sendVoice to send arbitrary length buffers.
+- [whisperTarget] <code>Number</code> - Optional whisper target ID. Defaults to null.
+- [voiceSequence] <code>Number</code> - Voice packet sequence number. Required when multiplexing several audio
+     streams to different users.
 
-
-Send a voice frame.
 
 <a name="encodeVersion"></a>
 ## encodeVersion()

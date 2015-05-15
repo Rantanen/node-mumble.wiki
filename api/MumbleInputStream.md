@@ -1,5 +1,7 @@
 <a name="MumbleInputStream"></a>
 ## MumbleInputStream
+Input stream for sending audio to Mumble.  
+
 **this**: <code>{MumbleInputStream}</code>  
 
 
@@ -12,8 +14,6 @@
 **Params**
 - connection <code>MumbleConnection</code> - Mumble connection to write to
 
-
-Mumble input stream
 
 <a name="MumbleInputStream#close"></a>
 ### mumbleInputStream.close()
