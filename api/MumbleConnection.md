@@ -18,7 +18,6 @@ Mumble connection
 
 * [MumbleConnection(socket)](#user-content-MumbleConnection)
   * _Methods_
-    * [_onServerSync(syncData)](#user-content-MumbleConnection#_onServerSync)
     * [authenticate(name)](#user-content-MumbleConnection#authenticate)
     * [disconnect()](#user-content-MumbleConnection#disconnect)
     * [initialize()](#user-content-MumbleConnection#initialize)
@@ -29,14 +28,6 @@ Mumble connection
     * [sendMessage(type, data)](#user-content-MumbleConnection#sendMessage)
     * [sendVoice(packet, whisperTarget)](#user-content-MumbleConnection#sendVoice)
     * [sendVoiceFrame(frame, [whisperTarget], [voiceSequence])](#user-content-MumbleConnection#sendVoiceFrame)
-
-<a name="MumbleConnection#_onServerSync"></a>
-### mumbleConnection._onServerSync(syncData)
-**Params**
-- syncData - Server sync message
-
-
-Handle server sync message
 
 <a name="MumbleConnection#authenticate"></a>
 ### mumbleConnection.authenticate(name)
