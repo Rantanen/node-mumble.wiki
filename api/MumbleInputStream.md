@@ -13,7 +13,18 @@ Input stream for sending audio to Mumble.
 ### new MumbleInputStream(connection)
 **Params**
 - connection <code>MumbleConnection</code> - Mumble connection to write to
+  - .sampleRate <code>Number</code> - Input sample rate. Defaults to 48000.
+  - .channels <code>Number</code> - Input channels. Defaults to 1.
+  - .gain <code>Number</code> - Volume multiplier. Defaults to 1.
 
+
+The stream implements the `WritableStream` interface.
+
+The input data format can be specified with the constructor options. The
+final audio will be converted to mono 16-bit PCM at 48 kHz.
+
+Currently the packets are sent to murmur in 10ms packets. The sample rate
+should be such that it can divide the audio to packets of that size.
 
 <a name="MumbleInputStream#close"></a>
 ### mumbleInputStream.close()
