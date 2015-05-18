@@ -18,18 +18,18 @@ Mumble connection
 
 * [MumbleConnection(socket)](#user-content-MumbleConnection)
   * _Methods_
-    * [authenticate(name)](#user-content-MumbleConnection#authenticate)
-    * [disconnect()](#user-content-MumbleConnection#disconnect)
-    * [initialize()](#user-content-MumbleConnection#initialize)
-    * [inputStream(options)](#user-content-MumbleConnection#inputStream)
-    * [joinPath(url)](#user-content-MumbleConnection#joinPath)
-    * [outputStream(userSession)](#user-content-MumbleConnection#outputStream)
-    * [sendEncodedFrame(packet, codec, [whisperTarget], [voiceSequence])](#user-content-MumbleConnection#sendEncodedFrame)
-    * [sendMessage(type, data)](#user-content-MumbleConnection#sendMessage)
-    * [sendVoice(packet, whisperTarget)](#user-content-MumbleConnection#sendVoice)
-    * [sendVoiceFrame(frame, [whisperTarget], [voiceSequence])](#user-content-MumbleConnection#sendVoiceFrame)
+    * [authenticate(name)](#user-content-MumbleConnection+authenticate)
+    * [disconnect()](#user-content-MumbleConnection+disconnect)
+    * [initialize()](#user-content-MumbleConnection+initialize)
+    * [inputStream(options)](#user-content-MumbleConnection+inputStream)
+    * [joinPath(url)](#user-content-MumbleConnection+joinPath)
+    * [outputStream(userSession)](#user-content-MumbleConnection+outputStream)
+    * [sendEncodedFrame(packet, codec, [whisperTarget], [voiceSequence])](#user-content-MumbleConnection+sendEncodedFrame)
+    * [sendMessage(type, data)](#user-content-MumbleConnection+sendMessage)
+    * [sendVoice(packet, whisperTarget)](#user-content-MumbleConnection+sendVoice)
+    * [sendVoiceFrame(frame, [whisperTarget], [voiceSequence])](#user-content-MumbleConnection+sendVoiceFrame)
 
-<a name="MumbleConnection#authenticate"></a>
+<a name="MumbleConnection+authenticate"></a>
 ### mumbleConnection.authenticate(name)
 **Params**
 - name - Username
@@ -37,17 +37,17 @@ Mumble connection
 
 Authenticate the user
 
-<a name="MumbleConnection#disconnect"></a>
+<a name="MumbleConnection+disconnect"></a>
 ### mumbleConnection.disconnect()
 
 Disconnects the client from Mumble
 
-<a name="MumbleConnection#initialize"></a>
+<a name="MumbleConnection+initialize"></a>
 ### mumbleConnection.initialize()
 
 Send the static init information
 
-<a name="MumbleConnection#inputStream"></a>
+<a name="MumbleConnection+inputStream"></a>
 ### mumbleConnection.inputStream(options)
 **Params**
 - options <code>Object</code> - Input stream options
@@ -55,7 +55,7 @@ Send the static init information
 
 Returns a new input stream for audio.
 
-<a name="MumbleConnection#joinPath"></a>
+<a name="MumbleConnection+joinPath"></a>
 ### mumbleConnection.joinPath(url)
 **Params**
 - url - Mumble URL
@@ -63,7 +63,7 @@ Returns a new input stream for audio.
 
 Join a channel specified by a Mumble URL
 
-<a name="MumbleConnection#outputStream"></a>
+<a name="MumbleConnection+outputStream"></a>
 ### mumbleConnection.outputStream(userSession)
 **Params**
 - userSession - int
@@ -73,7 +73,7 @@ Join a channel specified by a Mumble URL
 
 Returns a new output stream for audio.
 
-<a name="MumbleConnection#sendEncodedFrame"></a>
+<a name="MumbleConnection+sendEncodedFrame"></a>
 ### mumbleConnection.sendEncodedFrame(packet, codec, [whisperTarget], [voiceSequence])
 Send encoded voice frames.  
 
@@ -85,7 +85,7 @@ Send encoded voice frames.
      streams to different users.
 
 
-<a name="MumbleConnection#sendMessage"></a>
+<a name="MumbleConnection+sendMessage"></a>
 ### mumbleConnection.sendMessage(type, data)
 **Params**
 - type - Message type ID
@@ -94,7 +94,7 @@ Send encoded voice frames.
 
 Send a protocol message
 
-<a name="MumbleConnection#sendVoice"></a>
+<a name="MumbleConnection+sendVoice"></a>
 ### mumbleConnection.sendVoice(packet, whisperTarget)
 **Params**
 - packet <code>Buffer</code> - PCM audio data in 16bit unsigned LE format.
@@ -106,7 +106,7 @@ Send voice data to the server.
 TODO: Add a flush timeout to flush remaining audio data if
       the buffer contains remnant data.
 
-<a name="MumbleConnection#sendVoiceFrame"></a>
+<a name="MumbleConnection+sendVoiceFrame"></a>
 ### mumbleConnection.sendVoiceFrame(frame, [whisperTarget], [voiceSequence])
 Send a voice frame.  
 

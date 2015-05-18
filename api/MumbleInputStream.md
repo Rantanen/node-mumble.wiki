@@ -7,7 +7,7 @@ Input stream for sending audio to Mumble.
 
 * [MumbleInputStream](#user-content-MumbleInputStream)
   * _Methods_
-    * [close()](#user-content-MumbleInputStream#close)
+    * [close()](#user-content-MumbleInputStream+close)
 
 <a name="new_MumbleInputStream_new"></a>
 ### new MumbleInputStream(connection)
@@ -26,8 +26,8 @@ final audio will be converted to mono 16-bit PCM at 48 kHz.
 Currently the packets are sent to murmur in 10ms packets. The sample rate
 should be such that it can divide the audio to packets of that size.
 
-<a name="MumbleInputStream#close"></a>
+<a name="MumbleInputStream+close"></a>
 ### mumbleInputStream.close()
+Closes the stream  
 
-Closes the stream
 

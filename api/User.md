@@ -6,54 +6,54 @@ Single user on the server.
 
 * [User()](#user-content-User)
   * _Methods_
-    * [canHear()](#user-content-User#canHear)
-    * [canTalk()](#user-content-User#canTalk)
-    * [inputStream()](#user-content-User#inputStream)
-    * [moveToChannel(channel)](#user-content-User#moveToChannel)
-    * [outputStream([noEmptyFrames])](#user-content-User#outputStream)
-    * [sendMessage(message)](#user-content-User#sendMessage)
+    * [canHear()](#user-content-User+canHear)
+    * [canTalk()](#user-content-User+canTalk)
+    * [inputStream()](#user-content-User+inputStream)
+    * [moveToChannel(channel)](#user-content-User+moveToChannel)
+    * [outputStream([noEmptyFrames])](#user-content-User+outputStream)
+    * [sendMessage(message)](#user-content-User+sendMessage)
   * _Properties_
-    * [channel](#user-content-User#channel)
-    * [deaf](#user-content-User#deaf)
-    * [hash](#user-content-User#hash)
-    * [id](#user-content-User#id)
-    * [mute](#user-content-User#mute)
-    * [name](#user-content-User#name)
-    * [prioritySpeaker](#user-content-User#prioritySpeaker)
-    * [recording](#user-content-User#recording)
-    * [selfDeaf](#user-content-User#selfDeaf)
-    * [selfMute](#user-content-User#selfMute)
-    * [session](#user-content-User#session)
-    * [suppress](#user-content-User#suppress)
+    * [channel](#user-content-User+channel)
+    * [deaf](#user-content-User+deaf)
+    * [hash](#user-content-User+hash)
+    * [id](#user-content-User+id)
+    * [mute](#user-content-User+mute)
+    * [name](#user-content-User+name)
+    * [prioritySpeaker](#user-content-User+prioritySpeaker)
+    * [recording](#user-content-User+recording)
+    * [selfDeaf](#user-content-User+selfDeaf)
+    * [selfMute](#user-content-User+selfMute)
+    * [session](#user-content-User+session)
+    * [suppress](#user-content-User+suppress)
   * _Events_
-    * ['disconnect'](#user-content-User#event_disconnect)
-    * ['move' (oldChannel, newChannel, actor)](#user-content-User#event_move)
-    * ['mute' (status)](#user-content-User#event_mute)
-    * ['priority-speaker' (status)](#user-content-User#event_priority-speaker)
-    * ['recording' (status)](#user-content-User#event_recording)
-    * ['self-deaf' (status)](#user-content-User#event_self-deaf)
-    * ['self-mute' (status)](#user-content-User#event_self-mute)
-    * ['suppress' (status)](#user-content-User#event_suppress)
+    * ['disconnect'](#user-content-User+event_disconnect)
+    * ['move' (oldChannel, newChannel, actor)](#user-content-User+event_move)
+    * ['mute' (status)](#user-content-User+event_mute)
+    * ['priority-speaker' (status)](#user-content-User+event_priority-speaker)
+    * ['recording' (status)](#user-content-User+event_recording)
+    * ['self-deaf' (status)](#user-content-User+event_self-deaf)
+    * ['self-mute' (status)](#user-content-User+event_self-mute)
+    * ['suppress' (status)](#user-content-User+event_suppress)
 
-<a name="User#canHear"></a>
+<a name="User+canHear"></a>
 ### user.canHear()
 Checks whether the user can hear other people.  
 
 **Returns**: <code>Boolean</code> - True if the user can hear.  
 
-<a name="User#canTalk"></a>
+<a name="User+canTalk"></a>
 ### user.canTalk()
 Checks whether the user can talk or not.  
 
 **Returns**: <code>Boolean</code> - True if the user can talk.  
 
-<a name="User#inputStream"></a>
+<a name="User+inputStream"></a>
 ### user.inputStream()
 Returns an input stream for sending audio to the user.  
 
 **Returns**: <code>MumbleInputStream</code> - Input stream.  
 
-<a name="User#moveToChannel"></a>
+<a name="User+moveToChannel"></a>
 ### user.moveToChannel(channel)
 Moves the user to a channel  
 
@@ -61,7 +61,7 @@ Moves the user to a channel
 - channel <code>Channel</code> | <code>String</code> - Channel name or a channel object
 
 
-<a name="User#outputStream"></a>
+<a name="User+outputStream"></a>
 ### user.outputStream([noEmptyFrames])
 Returns an output stream for listening to the user audio.  
 
@@ -72,7 +72,7 @@ Returns an output stream for listening to the user audio.
 
 **Returns**: <code>MumbleOutputStream</code> - Output stream.  
 
-<a name="User#sendMessage"></a>
+<a name="User+sendMessage"></a>
 ### user.sendMessage(message)
 Sends a message to the user.  
 
@@ -80,22 +80,22 @@ Sends a message to the user.
 - message <code>String</code> - The message to send.
 
 
-<a name="User#channel"></a>
+<a name="User+channel"></a>
 ### user.channel
 User&#x27;s current channel.  
 
 
-<a name="User#deaf"></a>
+<a name="User+deaf"></a>
 ### user.deaf
 _true_ when the user is deafened by an admin.  
 
 
-<a name="User#hash"></a>
+<a name="User+hash"></a>
 ### user.hash
 The hash of the user certificate  
 
 
-<a name="User#id"></a>
+<a name="User+id"></a>
 ### user.id
 User ID  
 
@@ -104,37 +104,37 @@ User ID
 User ID is specified only for users who are registered on the server.
 The user ID won't change when the user reconnects.
 
-<a name="User#mute"></a>
+<a name="User+mute"></a>
 ### user.mute
 _true_ when the user is muted by an admin.  
 
 
-<a name="User#name"></a>
+<a name="User+name"></a>
 ### user.name
 User name  
 
 
-<a name="User#prioritySpeaker"></a>
+<a name="User+prioritySpeaker"></a>
 ### user.prioritySpeaker
 _true_ when the user is a priority speaker.  
 
 
-<a name="User#recording"></a>
+<a name="User+recording"></a>
 ### user.recording
 _true_ when the user is recording the conversation.  
 
 
-<a name="User#selfDeaf"></a>
+<a name="User+selfDeaf"></a>
 ### user.selfDeaf
 _true_ when the user has deafened themselves.  
 
 
-<a name="User#selfMute"></a>
+<a name="User+selfMute"></a>
 ### user.selfMute
 _true_ when the user has muted themselves.  
 
 
-<a name="User#session"></a>
+<a name="User+session"></a>
 ### user.session
 Session ID  
 
@@ -143,7 +143,7 @@ Session ID
 Session ID is present for all users. The ID specifies the current user
 session and will change when the user reconnects.
 
-<a name="User#suppress"></a>
+<a name="User+suppress"></a>
 ### user.suppress
 _true_ when the user is suppressed due to lack of
 permissions.  
@@ -152,14 +152,14 @@ permissions.
 The user will be suppressed by the server if they don't have permissions
 to speak on the current channel.
 
-<a name="User#event_disconnect"></a>
+<a name="User+event_disconnect"></a>
 ### Event: 'disconnect'
 Emitted when the user disconnects  
 
 
 Also available through the client `user-disconnect` event.
 
-<a name="User#event_move"></a>
+<a name="User+event_move"></a>
 ### Event: 'move'
 Emitted when the user moves between channels.  
 
@@ -169,7 +169,7 @@ Emitted when the user moves between channels.
 - actor <code>[User](#User)</code> - The user who moved the channel or undefined for server.
 
 
-<a name="User#event_mute"></a>
+<a name="User+event_mute"></a>
 ### Event: 'mute'
 Emitted when the user is muted or unmuted by the server.  
 
@@ -179,7 +179,7 @@ Emitted when the user is muted or unmuted by the server.
 
 Also available through the client `user-mute` event.
 
-<a name="User#event_priority-speaker"></a>
+<a name="User+event_priority-speaker"></a>
 ### Event: 'priority-speaker'
 Emitted when the user gains or loses priority speaker status.  
 
@@ -190,7 +190,7 @@ Emitted when the user gains or loses priority speaker status.
 
 Also available through the client `user-priority-speaker` event.
 
-<a name="User#event_recording"></a>
+<a name="User+event_recording"></a>
 ### Event: 'recording'
 Emitted when the user starts or stops recording.  
 
@@ -200,7 +200,7 @@ Emitted when the user starts or stops recording.
 
 Also available through the client `user-recording` event.
 
-<a name="User#event_self-deaf"></a>
+<a name="User+event_self-deaf"></a>
 ### Event: 'self-deaf'
 Emitted when the user deafens or undeafens themselves.  
 
@@ -210,7 +210,7 @@ Emitted when the user deafens or undeafens themselves.
 
 Also available through the client `user-self-deaf` event.
 
-<a name="User#event_self-mute"></a>
+<a name="User+event_self-mute"></a>
 ### Event: 'self-mute'
 Emitted when the user mutes or unmutes themselves.  
 
@@ -220,7 +220,7 @@ Emitted when the user mutes or unmutes themselves.
 
 Also available through the client `user-self-mute` event.
 
-<a name="User#event_suppress"></a>
+<a name="User+event_suppress"></a>
 ### Event: 'suppress'
 Emitted when the user is suppressed or unsuppressed.  
 

@@ -8,33 +8,33 @@ Instances should be created with Mumble.connect().
 
 * [MumbleClient()](#user-content-MumbleClient)
   * _Methods_
-    * [authenticate(name, password)](#user-content-MumbleClient#authenticate)
-    * [channelById(id)](#user-content-MumbleClient#channelById)
-    * [channelByName(name)](#user-content-MumbleClient#channelByName)
-    * [disconnect()](#user-content-MumbleClient#disconnect)
-    * [inputStream(options)](#user-content-MumbleClient#inputStream)
-    * [inputStreamForUser(sessionId, options)](#user-content-MumbleClient#inputStreamForUser)
-    * ~~[joinPath()](#user-content-MumbleClient#joinPath)~~
-    * [outputStream(userid)](#user-content-MumbleClient#outputStream)
-    * [sendMessage(message)](#user-content-MumbleClient#sendMessage)
-    * [sendVoice(chunk)](#user-content-MumbleClient#sendVoice)
-    * [userById(id)](#user-content-MumbleClient#userById)
-    * [userByName(name)](#user-content-MumbleClient#userByName)
-    * [userBySession(id)](#user-content-MumbleClient#userBySession)
-    * [users()](#user-content-MumbleClient#users)
+    * [authenticate(name, password)](#user-content-MumbleClient+authenticate)
+    * [channelById(id)](#user-content-MumbleClient+channelById)
+    * [channelByName(name)](#user-content-MumbleClient+channelByName)
+    * [disconnect()](#user-content-MumbleClient+disconnect)
+    * [inputStream(options)](#user-content-MumbleClient+inputStream)
+    * [inputStreamForUser(sessionId, options)](#user-content-MumbleClient+inputStreamForUser)
+    * ~~[joinPath()](#user-content-MumbleClient+joinPath)~~
+    * [outputStream(userid)](#user-content-MumbleClient+outputStream)
+    * [sendMessage(message)](#user-content-MumbleClient+sendMessage)
+    * [sendVoice(chunk)](#user-content-MumbleClient+sendVoice)
+    * [userById(id)](#user-content-MumbleClient+userById)
+    * [userByName(name)](#user-content-MumbleClient+userByName)
+    * [userBySession(id)](#user-content-MumbleClient+userBySession)
+    * [users()](#user-content-MumbleClient+users)
   * _Properties_
-    * [connection](#user-content-MumbleClient#connection)
-    * [ready](#user-content-MumbleClient#ready)
-    * [rootChannel](#user-content-MumbleClient#rootChannel)
-    * [user](#user-content-MumbleClient#user)
+    * [connection](#user-content-MumbleClient+connection)
+    * [ready](#user-content-MumbleClient+ready)
+    * [rootChannel](#user-content-MumbleClient+rootChannel)
+    * [user](#user-content-MumbleClient+user)
   * _Events_
-    * ['channel-*' (channel, ...arguments)](#user-content-MumbleClient#event_channel-*)
-    * ['channel-create' (channel)](#user-content-MumbleClient#event_channel-create)
-    * ['message' (message, user, scope)](#user-content-MumbleClient#event_message)
-    * ['user-*' (user, ...arguments)](#user-content-MumbleClient#event_user-*)
-    * ['user-connect' (user)](#user-content-MumbleClient#event_user-connect)
+    * ['channel-*' (channel, ...arguments)](#user-content-MumbleClient+event_channel-*)
+    * ['channel-create' (channel)](#user-content-MumbleClient+event_channel-create)
+    * ['message' (message, user, scope)](#user-content-MumbleClient+event_message)
+    * ['user-*' (user, ...arguments)](#user-content-MumbleClient+event_user-*)
+    * ['user-connect' (user)](#user-content-MumbleClient+event_user-connect)
 
-<a name="MumbleClient#authenticate"></a>
+<a name="MumbleClient+authenticate"></a>
 ### mumbleClient.authenticate(name, password)
 Authenticate on the server.  
 
@@ -49,7 +49,7 @@ This method must be invoked to start the authentication handshake. Once the
 handshake is done the client emits `initialized` event and the rest of the
 functionality will be available.
 
-<a name="MumbleClient#channelById"></a>
+<a name="MumbleClient+channelById"></a>
 ### mumbleClient.channelById(id)
 Find a specific channel by its channelId.  
 
@@ -58,7 +58,7 @@ Find a specific channel by its channelId.
 
 **Returns**: <code>Channel</code> - The channel found or undefined.  
 
-<a name="MumbleClient#channelByName"></a>
+<a name="MumbleClient+channelByName"></a>
 ### mumbleClient.channelByName(name)
 Find a specific channel by its name.  
 
@@ -67,12 +67,12 @@ Find a specific channel by its name.
 
 **Returns**: <code>Channel</code> - The channel found or undefined.  
 
-<a name="MumbleClient#disconnect"></a>
+<a name="MumbleClient+disconnect"></a>
 ### mumbleClient.disconnect()
 Disconnects the client.  
 
 
-<a name="MumbleClient#inputStream"></a>
+<a name="MumbleClient+inputStream"></a>
 ### mumbleClient.inputStream(options)
 Retrieves an audio input stream.  
 
@@ -82,7 +82,7 @@ Retrieves an audio input stream.
 **Returns**: <code>MumbleInputSTream</code> - -
      Input stream for streaming audio to the server.  
 
-<a name="MumbleClient#inputStreamForUser"></a>
+<a name="MumbleClient+inputStreamForUser"></a>
 ### mumbleClient.inputStreamForUser(sessionId, options)
 Allocates an input stream for a specific user session  
 
@@ -92,14 +92,14 @@ Allocates an input stream for a specific user session
 
 **Returns**: <code>MumbleInputStream</code> - Input stream  
 
-<a name="MumbleClient#joinPath"></a>
+<a name="MumbleClient+joinPath"></a>
 ### ~~mumbleClient.joinPath()~~
 ***Deprecated***
 
 Join a channel specified by a Mumble URL  
 
 
-<a name="MumbleClient#outputStream"></a>
+<a name="MumbleClient+outputStream"></a>
 ### mumbleClient.outputStream(userid)
 Retrieves an audio output stream.  
 
@@ -110,7 +110,7 @@ Retrieves an audio output stream.
 **Returns**: <code>MumbleOutputStream</code> - -
      Output stream that can be used to stream the audio out.  
 
-<a name="MumbleClient#sendMessage"></a>
+<a name="MumbleClient+sendMessage"></a>
 ### mumbleClient.sendMessage(message)
 Sends a text message to recipients.  
 
@@ -123,7 +123,7 @@ Sends a text message to recipients.
 Previously a method with the same name was used to send raw Mumble protocol
 messages.  Use [MumbleConnection#sendMessage](MumbleConnection#sendMessage) for that now.
 
-<a name="MumbleClient#sendVoice"></a>
+<a name="MumbleClient+sendVoice"></a>
 ### mumbleClient.sendVoice(chunk)
 Sends a raw voice frame to the server.  
 
@@ -133,7 +133,7 @@ Sends a raw voice frame to the server.
 
 Consider using the streams.
 
-<a name="MumbleClient#userById"></a>
+<a name="MumbleClient+userById"></a>
 ### mumbleClient.userById(id)
 Find a specific user by their user ID.  
 
@@ -145,7 +145,7 @@ Find a specific user by their user ID.
 User ID exists only on registered users. The ID will remain the same between
 different sessions.
 
-<a name="MumbleClient#userByName"></a>
+<a name="MumbleClient+userByName"></a>
 ### mumbleClient.userByName(name)
 Find a specific user by its name.  
 
@@ -154,7 +154,7 @@ Find a specific user by its name.
 
 **Returns**: <code>User</code> - The user found or undefined.  
 
-<a name="MumbleClient#userBySession"></a>
+<a name="MumbleClient+userBySession"></a>
 ### mumbleClient.userBySession(id)
 Find a specific user by their session ID.  
 
@@ -165,13 +165,13 @@ Find a specific user by their session ID.
 
 Every connected user has a session ID. The ID identifies the current connection and will change when the user reconnects.
 
-<a name="MumbleClient#users"></a>
+<a name="MumbleClient+users"></a>
 ### mumbleClient.users()
 Returns all users currently connected to the server.  
 
 **Returns**: <code>Array.&lt;User&gt;</code> - Users connected to the server  
 
-<a name="MumbleClient#connection"></a>
+<a name="MumbleClient+connection"></a>
 ### mumbleClient.connection
 The internal [MumbleConnection](MumbleConnection) object.  
 
@@ -180,7 +180,7 @@ The connection object is used for the low level access to the Mumble
 protocol. Most developers should find a higher level APIs for the
 functionality on the [MumbleClient](#MumbleClient) class instead.
 
-<a name="MumbleClient#ready"></a>
+<a name="MumbleClient+ready"></a>
 ### mumbleClient.ready
 Defines whether the connection has been succesffully handshaken.  
 
@@ -188,17 +188,17 @@ Defines whether the connection has been succesffully handshaken.
 The connection is considered `ready` when the server handshake has been
 processed and the initial ping has been received.
 
-<a name="MumbleClient#rootChannel"></a>
+<a name="MumbleClient+rootChannel"></a>
 ### mumbleClient.rootChannel
 The server root channel.  
 
 
-<a name="MumbleClient#user"></a>
+<a name="MumbleClient+user"></a>
 ### mumbleClient.user
 The current user.  
 
 
-<a name="MumbleClient#event_channel-*"></a>
+<a name="MumbleClient+event_channel-*"></a>
 ### Event: 'channel-*'
 Emitted for the channel events.  
 
@@ -217,7 +217,7 @@ client.on( 'channel-move', function( channel ) {
     console.log( 'Channel ' + channel.name + ' was moved' );
 });
 ```
-<a name="MumbleClient#event_channel-create"></a>
+<a name="MumbleClient+event_channel-create"></a>
 ### Event: 'channel-create'
 Emitted when a new channel is created.  
 
@@ -225,7 +225,7 @@ Emitted when a new channel is created.
 - channel <code>Channel</code> - The new channel.
 
 
-<a name="MumbleClient#event_message"></a>
+<a name="MumbleClient+event_message"></a>
 ### Event: 'message'
 Emitted when a text message is received.  
 
@@ -237,7 +237,7 @@ Emitted when a text message is received.
      through the channel.
 
 
-<a name="MumbleClient#event_user-*"></a>
+<a name="MumbleClient+event_user-*"></a>
 ### Event: 'user-*'
 Emitted for the user events.  
 
@@ -256,7 +256,7 @@ client.on( 'user-move', function( user ) {
     console.log( 'User ' + user.name + ' moved' );
 });
 ```
-<a name="MumbleClient#event_user-connect"></a>
+<a name="MumbleClient+event_user-connect"></a>
 ### Event: 'user-connect'
 Emitted when a new user connects to the server.  
 
