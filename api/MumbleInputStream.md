@@ -8,7 +8,7 @@ Input stream for sending audio to Mumble.
 * [MumbleInputStream](#user-content-MumbleInputStream)
   * _Methods_
     * [close()](#user-content-MumbleInputStream+close)
-    * [setGain()](#user-content-MumbleInputStream+setGain)
+    * [setGain(gain)](#user-content-MumbleInputStream+setGain)
 
 <a name="new_MumbleInputStream_new"></a>
 ### new MumbleInputStream(connection)
@@ -33,7 +33,10 @@ Closes the stream
 
 
 <a name="MumbleInputStream+setGain"></a>
-### mumbleInputStream.setGain()
+### mumbleInputStream.setGain(gain)
 Change the volume multiplier  
+
+**Params**
+- gain <code>Number</code> - New gain value.
 
 
