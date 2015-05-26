@@ -8,6 +8,7 @@ Input stream for sending audio to Mumble.
 * [MumbleInputStream](#user-content-MumbleInputStream)
   * _Methods_
     * [close()](#user-content-MumbleInputStream+close)
+    * [setGain()](#user-content-MumbleInputStream+setGain)
 
 <a name="new_MumbleInputStream_new"></a>
 ### new MumbleInputStream(connection)
@@ -29,5 +30,10 @@ should be such that it can divide the audio to packets of that size.
 <a name="MumbleInputStream+close"></a>
 ### mumbleInputStream.close()
 Closes the stream  
+
+
+<a name="MumbleInputStream+setGain"></a>
+### mumbleInputStream.setGain()
+Change the volume multiplier  
 
 
