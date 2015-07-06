@@ -51,7 +51,7 @@ functionality will be available.
 
 <a name="MumbleClient+channelById"></a>
 ### mumbleClient.channelById(id)
-Find a specific channel by its channelId.  
+Find a specific channel by its channel_id.  
 
 **Params**
 - id <code>Number</code> - Channel ID to search for.
@@ -117,7 +117,7 @@ Sends a text message to recipients.
 **Params**
 - message <code>String</code> - The text to send.
   - .session <code>Array.&lt;Number&gt;</code> - Session IDs of target users.
-  - .channelId <code>Array.&lt;Number&gt;</code> - Channel IDs of target channels.
+  - .channel_id <code>Array.&lt;Number&gt;</code> - Channel IDs of target channels.
 
 
 Previously a method with the same name was used to send raw Mumble protocol
