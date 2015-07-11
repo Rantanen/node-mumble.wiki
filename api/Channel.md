@@ -6,8 +6,10 @@ Single channel on the server.
 
 * [Channel()](#user-content-Channel)
   * _Methods_
+    * [addSubChannel(name)](#user-content-Channel+addSubChannel)
     * [getPermissions(callback)](#user-content-Channel+getPermissions)
     * [join()](#user-content-Channel+join)
+    * [remove()](#user-content-Channel+remove)
     * [sendMessage(message)](#user-content-Channel+sendMessage)
   * _Properties_
     * [children](#user-content-Channel+children)
@@ -20,6 +22,14 @@ Single channel on the server.
     * ['permissions-update' (permissions)](#user-content-Channel+event_permissions-update)
     * ['remove'](#user-content-Channel+event_remove)
 
+<a name="Channel+addSubChannel"></a>
+### channel.addSubChannel(name)
+Adds a sub-channel to the current channel.  
+
+**Params**
+- name <code>String</code> - New sub-channel name.
+
+
 <a name="Channel+getPermissions"></a>
 ### channel.getPermissions(callback)
 Retrieves the channel permissions  
@@ -31,6 +41,11 @@ Retrieves the channel permissions
 <a name="Channel+join"></a>
 ### channel.join()
 Join the channel  
+
+
+<a name="Channel+remove"></a>
+### channel.remove()
+Removes the current channel.  
 
 
 <a name="Channel+sendMessage"></a>
