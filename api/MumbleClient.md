@@ -30,6 +30,7 @@ Instances should be created with Mumble.connect().
   * _Events_
     * ['channel-*' (channel, ...arguments)](#user-content-MumbleClient+event_channel-*)
     * ['channel-create' (channel)](#user-content-MumbleClient+event_channel-create)
+    * ['error' (error)](#user-content-MumbleClient+event_error)
     * ['message' (message, user, scope)](#user-content-MumbleClient+event_message)
     * ['user-*' (user, ...arguments)](#user-content-MumbleClient+event_user-*)
     * ['user-connect' (user)](#user-content-MumbleClient+event_user-connect)
@@ -224,6 +225,17 @@ Emitted when a new channel is created.
 **Params**
 - channel <code>Channel</code> - The new channel.
 
+
+<a name="MumbleClient+event_error"></a>
+### Event: 'error'
+Emitted for errors.  
+
+**Params**
+- error <code>MumbleError</code> - The error details.
+
+
+This event MUST be handled or the error object is thrown instead which will
+likely crash the node process with a proper error message.
 
 <a name="MumbleClient+event_message"></a>
 ### Event: 'message'
