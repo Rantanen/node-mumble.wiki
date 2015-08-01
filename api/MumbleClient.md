@@ -11,6 +11,7 @@ Instances should be created with Mumble.connect().
     * [authenticate(name, password)](#user-content-MumbleClient+authenticate)
     * [channelById(id)](#user-content-MumbleClient+channelById)
     * [channelByName(name)](#user-content-MumbleClient+channelByName)
+    * [channelByPath(path)](#user-content-MumbleClient+channelByPath)
     * [disconnect()](#user-content-MumbleClient+disconnect)
     * [inputStream(options)](#user-content-MumbleClient+inputStream)
     * [inputStreamForUser(sessionId, options)](#user-content-MumbleClient+inputStreamForUser)
@@ -65,6 +66,15 @@ Find a specific channel by its name.
 
 **Params**
 - name <code>String</code> - Channel name to search for.
+
+**Returns**: <code>Channel</code> - The first channel found or undefined.  
+
+<a name="MumbleClient+channelByPath"></a>
+### mumbleClient.channelByPath(path)
+FInd a specific channel by its path.  
+
+**Params**
+- path <code>String</code> - Channel path
 
 **Returns**: <code>Channel</code> - The channel found or undefined.  
 
