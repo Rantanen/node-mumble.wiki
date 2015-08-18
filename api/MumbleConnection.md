@@ -121,6 +121,8 @@ Send a voice frame.
 
 <a name="encodeVersion"></a>
 ## encodeVersion()
+**Params**
+
 
 Encodes the version to an uint8 that can be sent to the server for version-exchange
 

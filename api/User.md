@@ -6,9 +6,11 @@ Single user on the server.
 
 * [User()](#user-content-User)
   * _Methods_
+    * [ban([reason])](#user-content-User+ban)
     * [canHear()](#user-content-User+canHear)
     * [canTalk()](#user-content-User+canTalk)
     * [inputStream()](#user-content-User+inputStream)
+    * [kick([reason])](#user-content-User+kick)
     * [moveToChannel(channel)](#user-content-User+moveToChannel)
     * [outputStream([noEmptyFrames])](#user-content-User+outputStream)
     * [sendMessage(message)](#user-content-User+sendMessage)
@@ -35,6 +37,14 @@ Single user on the server.
     * ['self-mute' (status)](#user-content-User+event_self-mute)
     * ['suppress' (status)](#user-content-User+event_suppress)
 
+<a name="User+ban"></a>
+### user.ban([reason])
+Attempts to ban the user.  
+
+**Params**
+- [reason] <code>String</code> - The reason to ban the user for.
+
+
 <a name="User+canHear"></a>
 ### user.canHear()
 Checks whether the user can hear other people.  
@@ -52,6 +62,14 @@ Checks whether the user can talk or not.
 Returns an input stream for sending audio to the user.  
 
 **Returns**: <code>MumbleInputStream</code> - Input stream.  
+
+<a name="User+kick"></a>
+### user.kick([reason])
+Attempts to kick the user.  
+
+**Params**
+- [reason] <code>String</code> - The reason to kick the user for.
+
 
 <a name="User+moveToChannel"></a>
 ### user.moveToChannel(channel)
