@@ -8,7 +8,7 @@ Instances should be created with Mumble.connect().
 
 * [MumbleClient()](#user-content-MumbleClient)
   * _Methods_
-    * [authenticate(name, password)](#user-content-MumbleClient+authenticate)
+    * [authenticate(name, password, tokens)](#user-content-MumbleClient+authenticate)
     * [channelById(id)](#user-content-MumbleClient+channelById)
     * [channelByName(name)](#user-content-MumbleClient+channelByName)
     * [channelByPath(path)](#user-content-MumbleClient+channelByPath)
@@ -37,7 +37,7 @@ Instances should be created with Mumble.connect().
     * ['user-connect' (user)](#user-content-MumbleClient+event_user-connect)
 
 <a name="MumbleClient+authenticate"></a>
-### mumbleClient.authenticate(name, password)
+### mumbleClient.authenticate(name, password, tokens)
 Authenticate on the server.  
 
 **Params**
@@ -45,6 +45,7 @@ Authenticate on the server.
      registered with the certificate.
 - password <code>String</code> - Optional password. Required if the username is in use and certificate
      isn't supplied.
+- tokens <code>Array.&lt;String&gt;</code> - list of ACL tokens to apply on connection
 
 
 This method must be invoked to start the authentication handshake. Once the
