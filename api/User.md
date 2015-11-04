@@ -14,6 +14,8 @@ Single user on the server.
     * [moveToChannel(channel)](#user-content-User+moveToChannel)
     * [outputStream([noEmptyFrames])](#user-content-User+outputStream)
     * [sendMessage(message)](#user-content-User+sendMessage)
+    * [setSelfDeaf(isSelfDeaf)](#user-content-User+setSelfDeaf)
+    * [setSelfMute(isSelfMute)](#user-content-User+setSelfMute)
   * _Properties_
     * [channel](#user-content-User+channel)
     * [deaf](#user-content-User+deaf)
@@ -96,6 +98,22 @@ Sends a message to the user.
 
 **Params**
 - message <code>String</code> - The message to send.
+
+
+<a name="User+setSelfDeaf"></a>
+### user.setSelfDeaf(isSelfDeaf)
+Change a user&#x27;s self deafened state. (Obviously) only works on yourself.  
+
+**Params**
+- isSelfDeaf <code>Boolean</code> - The new self deafened state
+
+
+<a name="User+setSelfMute"></a>
+### user.setSelfMute(isSelfMute)
+Change a user&#x27;s self muted state. (Obviously) only works on yourself.  
+
+**Params**
+- isSelfMute <code>Boolean</code> - The new self muted state
 
 
 <a name="User+channel"></a>
