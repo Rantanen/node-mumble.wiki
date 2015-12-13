@@ -128,8 +128,8 @@ Sends a text message to recipients.
 
 **Params**
 - message <code>String</code> - The text to send.
-  - .session <code>Array.&lt;Number&gt;</code> - Session IDs of target users.
-  - .channel_id <code>Array.&lt;Number&gt;</code> - Channel IDs of target channels.
+    - .session <code>Array.&lt;Number&gt;</code> - Session IDs of target users.
+    - .channel_id <code>Array.&lt;Number&gt;</code> - Channel IDs of target channels.
 
 
 Previously a method with the same name was used to send raw Mumble protocol

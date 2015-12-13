@@ -1,4 +1,5 @@
 ## Functions
+
 <dl>
 <dt><a href="#toVarint">toVarint(Integer)</a> ⇒ <code>Buffer</code></dt>
 <dd></dd>
@@ -19,7 +20,12 @@
 the best quality. Also the source/target rate conversion must result in a
 whole number of samples for the frame size.</p>
 </dd>
+<dt><a href="#rescaleToUInt16LE">rescaleToUInt16LE(frame, sourceDepth, sourceUnsigned, sourceBE)</a></dt>
+<dd><p>Assuming both source and target Bit depth are multiples of eight, this function rescales the
+frame. E.g. it can be used to make a 16 Bit audio frame of an 8 Bit audio frame.</p>
+</dd>
 </dl>
+
 <a name="toVarint"></a>
 ## toVarint(Integer)
 Converts a number to Mumble varint  
@@ -89,4 +95,18 @@ Resamples the frame.
 The resampling is done by duplicating samples every now and then so it's not
 the best quality. Also the source/target rate conversion must result in a
 whole number of samples for the frame size.
+
+<a name="rescaleToUInt16LE"></a>
+## rescaleToUInt16LE(frame, sourceDepth, sourceUnsigned, sourceBE)
+Rescales the frame.  
+
+**Params**
+- frame <code>Buffer</code> - Original frame
+- sourceDepth <code>Number</code> - Original Bit depth
+- sourceUnsigned <code>Boolean</code> - whether the source values are unsigned
+- sourceBE <code>Boolean</code> - whether the source values are big endian
+
+
+Assuming both source and target Bit depth are multiples of eight, this function rescales the
+frame. E.g. it can be used to make a 16 Bit audio frame of an 8 Bit audio frame.
 

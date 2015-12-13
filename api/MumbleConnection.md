@@ -1,4 +1,5 @@
 ## Functions
+
 <dl>
 <dt><a href="#MumbleConnection">MumbleConnection(socket)</a></dt>
 <dd><p>Mumble connection</p>
@@ -7,6 +8,7 @@
 <dd><p>Encodes the version to an uint8 that can be sent to the server for version-exchange</p>
 </dd>
 </dl>
+
 <a name="MumbleConnection"></a>
 ## MumbleConnection(socket)
 **Params**

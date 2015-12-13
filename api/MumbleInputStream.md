@@ -14,9 +14,9 @@ Input stream for sending audio to Mumble.
 ### new MumbleInputStream(connection)
 **Params**
 - connection <code>MumbleConnection</code> - Mumble connection to write to
-  - .sampleRate <code>Number</code> - Input sample rate. Defaults to 48000.
-  - .channels <code>Number</code> - Input channels. Defaults to 1.
-  - .gain <code>Number</code> - Volume multiplier. Defaults to 1.
+    - .sampleRate <code>Number</code> - Input sample rate. Defaults to 48000.
+    - .channels <code>Number</code> - Input channels. Defaults to 1.
+    - .gain <code>Number</code> - Volume multiplier. Defaults to 1.
 
 
 The stream implements the `WritableStream` interface.
