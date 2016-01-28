@@ -255,7 +255,7 @@ Emitted when a text message is received.
 **Params**
 - message <code>String</code> - The text that was sent.
 - user <code>User</code> - The user who sent the message.
-- scope <code>String</code> - The scope in which the message was received. 'user' if the message was
+- scope <code>String</code> - The scope in which the message was received. 'private' if the message was
      sent directly to the current user or 'channel 'if it was received
      through the channel.
 
