@@ -44,6 +44,7 @@ Single user on the server.
 Attempts to ban the user.  
 
 **Params**
+
 - [reason] <code>String</code> - The reason to ban the user for.
 
 
@@ -70,6 +71,7 @@ Returns an input stream for sending audio to the user.
 Attempts to kick the user.  
 
 **Params**
+
 - [reason] <code>String</code> - The reason to kick the user for.
 
 
@@ -78,6 +80,7 @@ Attempts to kick the user.
 Moves the user to a channel  
 
 **Params**
+
 - channel <code>Channel</code> | <code>String</code> - Channel name or a channel object
 
 
@@ -86,6 +89,7 @@ Moves the user to a channel
 Returns an output stream for listening to the user audio.  
 
 **Params**
+
 - [noEmptyFrames] <code>Boolean</code> - True to cut the output stream during silence. If the output stream
      isn't cut it will keep emitting zero-values when the user isn't
      talking.
@@ -97,6 +101,7 @@ Returns an output stream for listening to the user audio.
 Sends a message to the user.  
 
 **Params**
+
 - message <code>String</code> - The message to send.
 
 
@@ -105,6 +110,7 @@ Sends a message to the user.
 Change a user&#x27;s self deafened state. (Obviously) only works on yourself.  
 
 **Params**
+
 - isSelfDeaf <code>Boolean</code> - The new self deafened state
 
 
@@ -113,6 +119,7 @@ Change a user&#x27;s self deafened state. (Obviously) only works on yourself.
 Change a user&#x27;s self muted state. (Obviously) only works on yourself.  
 
 **Params**
+
 - isSelfMute <code>Boolean</code> - The new self muted state
 
 
@@ -200,6 +207,7 @@ Also available through the client `user-disconnect` event.
 Emitted when the user moves between channels.  
 
 **Params**
+
 - oldChannel <code>Channel</code> - The channel where the user was moved from.
 - newChannel <code>Channel</code> - The channel where the user was moved to.
 - actor <code>[User](#User)</code> - The user who moved the channel or undefined for server.
@@ -210,6 +218,7 @@ Emitted when the user moves between channels.
 Emitted when the user is muted or unmuted by the server.  
 
 **Params**
+
 - status <code>Boolean</code> - True when the user is muted, false when unmuted.
 
 
@@ -220,6 +229,7 @@ Also available through the client `user-mute` event.
 Emitted when the user gains or loses priority speaker status.  
 
 **Params**
+
 - status <code>Boolean</code> - True when the user gains priority speaker status. False when they lose
      it.
 
@@ -231,6 +241,7 @@ Also available through the client `user-priority-speaker` event.
 Emitted when the user starts or stops recording.  
 
 **Params**
+
 - status <code>Boolean</code> - True when the user starts recording. False when they stop.
 
 
@@ -241,6 +252,7 @@ Also available through the client `user-recording` event.
 Emitted when the user deafens or undeafens themselves.  
 
 **Params**
+
 - status <code>Boolean</code> - True when the user deafens themselves. False when undeafening.
 
 
@@ -251,6 +263,7 @@ Also available through the client `user-self-deaf` event.
 Emitted when the user mutes or unmutes themselves.  
 
 **Params**
+
 - status <code>Boolean</code> - True when the user mutes themselves. False when unmuting.
 
 
@@ -261,6 +274,7 @@ Also available through the client `user-self-mute` event.
 Emitted when the user is suppressed or unsuppressed.  
 
 **Params**
+
 - status <code>Boolean</code> - True when the user is suppressed. False when unsuppressed.
 
 

@@ -12,6 +12,7 @@
 <a name="MumbleConnection"></a>
 ## MumbleConnection(socket)
 **Params**
+
 - socket - SSL socket connected to the server.
 
 
@@ -34,6 +35,7 @@ Mumble connection
 <a name="MumbleConnection+authenticate"></a>
 ### mumbleConnection.authenticate(name)
 **Params**
+
 - name - Username
 
 
@@ -52,6 +54,7 @@ Send the static init information
 <a name="MumbleConnection+inputStream"></a>
 ### mumbleConnection.inputStream(options)
 **Params**
+
 - options <code>Object</code> - Input stream options
 
 
@@ -60,6 +63,7 @@ Returns a new input stream for audio.
 <a name="MumbleConnection+joinPath"></a>
 ### mumbleConnection.joinPath(url)
 **Params**
+
 - url - Mumble URL
 
 
@@ -68,6 +72,7 @@ Join a channel specified by a Mumble URL
 <a name="MumbleConnection+outputStream"></a>
 ### mumbleConnection.outputStream(userSession)
 **Params**
+
 - userSession - int
      Optional user session ID. If omitted the output stream will receive
      the mixed audio output for all users.
@@ -80,6 +85,7 @@ Returns a new output stream for audio.
 Send encoded voice frames.  
 
 **Params**
+
 - packet <code>Buffer</code> - Encoded frame.
 - codec <code>Number</code> - Audio codec number for the packets.
 - [whisperTarget] <code>Number</code> - Optional whisper target ID. Defaults to null.
@@ -90,6 +96,7 @@ Send encoded voice frames.
 <a name="MumbleConnection+sendMessage"></a>
 ### mumbleConnection.sendMessage(type, data)
 **Params**
+
 - type - Message type ID
 - data - Message data
 
@@ -99,6 +106,7 @@ Send a protocol message
 <a name="MumbleConnection+sendVoice"></a>
 ### mumbleConnection.sendVoice(packet, whisperTarget)
 **Params**
+
 - packet <code>Buffer</code> - PCM audio data in 16bit unsigned LE format.
 - whisperTarget <code>Number</code> - Optional whisper target ID.
 
@@ -113,6 +121,7 @@ TODO: Add a flush timeout to flush remaining audio data if
 Send a voice frame.  
 
 **Params**
+
 - frame <code>Buffer</code> - Voice frame.
      The buffer must be the size of a one frame.
      Use sendVoice to send arbitrary length buffers.
@@ -123,8 +132,6 @@ Send a voice frame.
 
 <a name="encodeVersion"></a>
 ## encodeVersion()
-**Params**
-
 
 Encodes the version to an uint8 that can be sent to the server for version-exchange
 

@@ -32,6 +32,7 @@ Converts a number to Mumble varint
 
 **See**: [http://mumble-protocol.readthedocs.org/en/latest/voice_data.html#variable-length-integer-encoding](http://mumble-protocol.readthedocs.org/en/latest/voice_data.html#variable-length-integer-encoding)  
 **Params**
+
 - Integer <code>Number</code> - to convert
 
 **Returns**: <code>Buffer</code> - Varint encoded number  
@@ -42,6 +43,7 @@ Converts a Mumble varint to an integer
 
 **See**: [http://mumble-protocol.readthedocs.org/en/latest/voice_data.html#variable-length-integer-encoding](http://mumble-protocol.readthedocs.org/en/latest/voice_data.html#variable-length-integer-encoding)  
 **Params**
+
 - Varint <code>Buffer</code> - to convert
 
 **Returns**: <code>Number</code> - Decoded integer  
@@ -51,6 +53,7 @@ Converts a Mumble varint to an integer
 Read permission flags into an permission object.  
 
 **Params**
+
 - permissionFlags <code>Number</code> - Permission bit flags
 
 **Returns**: <code>Object</code> - Permission object with the bit flags decoded.  
@@ -60,6 +63,7 @@ Read permission flags into an permission object.
 Write permission flags into an permission object.  
 
 **Params**
+
 - permissionObject <code>Object</code> - Permissions object
 
 **Returns**: <code>Number</code> - Permission bit flags  
@@ -67,6 +71,7 @@ Write permission flags into an permission object.
 <a name="applyGain"></a>
 ## applyGain(frame, gain)
 **Params**
+
 - frame <code>Buffer</code> - Audio frame with 16-bit samples.
 - gain <code>Number</code> - Multiplier for each sample.
 
@@ -76,6 +81,7 @@ Applies gain to the audio rame.
 <a name="downmixChannels"></a>
 ## downmixChannels(frame, channels)
 **Params**
+
 - frame <code>Buffer</code> - Multi-channel audio frame.
 - channels <code>Number</code> - Number of channels.
 
@@ -87,6 +93,7 @@ Downmixes multi-channel frame to mono.
 Resamples the frame.  
 
 **Params**
+
 - frame <code>Buffer</code> - Original frame
 - sourceRate <code>Number</code> - Original sample rate
 - targetRate <code>Number</code> - Target sample rate
@@ -101,6 +108,7 @@ whole number of samples for the frame size.
 Rescales the frame.  
 
 **Params**
+
 - frame <code>Buffer</code> - Original frame
 - sourceDepth <code>Number</code> - Original Bit depth
 - sourceUnsigned <code>Boolean</code> - whether the source values are unsigned

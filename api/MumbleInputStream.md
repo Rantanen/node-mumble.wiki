@@ -13,6 +13,7 @@ Input stream for sending audio to Mumble.
 <a name="new_MumbleInputStream_new"></a>
 ### new MumbleInputStream(connection)
 **Params**
+
 - connection <code>MumbleConnection</code> - Mumble connection to write to
     - .sampleRate <code>Number</code> - Input sample rate. Defaults to 48000.
     - .channels <code>Number</code> - Input channels. Defaults to 1.
@@ -37,6 +38,7 @@ Closes the stream
 Change the volume multiplier  
 
 **Params**
+
 - gain <code>Number</code> - New gain value.
 
 

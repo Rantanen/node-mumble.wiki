@@ -41,6 +41,7 @@ Instances should be created with Mumble.connect().
 Authenticate on the server.  
 
 **Params**
+
 - name <code>String</code> - Username. Ignored for registered users who will use the username
      registered with the certificate.
 - password <code>String</code> - Optional password. Required if the username is in use and certificate
@@ -57,6 +58,7 @@ functionality will be available.
 Find a specific channel by its channel_id.  
 
 **Params**
+
 - id <code>Number</code> - Channel ID to search for.
 
 **Returns**: <code>Channel</code> - The channel found or undefined.  
@@ -66,6 +68,7 @@ Find a specific channel by its channel_id.
 Find a specific channel by its name.  
 
 **Params**
+
 - name <code>String</code> - Channel name to search for.
 
 **Returns**: <code>Channel</code> - The first channel found or undefined.  
@@ -75,6 +78,7 @@ Find a specific channel by its name.
 FInd a specific channel by its path.  
 
 **Params**
+
 - path <code>String</code> - Channel path
 
 **Returns**: <code>Channel</code> - The channel found or undefined.  
@@ -89,6 +93,7 @@ Disconnects the client.
 Retrieves an audio input stream.  
 
 **Params**
+
 - options <code>Object</code> - Input stream options.
 
 **Returns**: <code>MumbleInputSTream</code> - -
@@ -99,6 +104,7 @@ Retrieves an audio input stream.
 Allocates an input stream for a specific user session  
 
 **Params**
+
 - sessionId <code>Number</code> | <code>Array</code> - Single user session ID or an array of those.
 - options <code>Object</code> - Input stream options.
 
@@ -116,6 +122,7 @@ Join a channel specified by a Mumble URL
 Retrieves an audio output stream.  
 
 **Params**
+
 - userid <code>Number</code> - Optional user session ID. Defines the user whose audio the stream will
      handle. If omitted the stream will output mixed audio.
 
@@ -127,6 +134,7 @@ Retrieves an audio output stream.
 Sends a text message to recipients.  
 
 **Params**
+
 - message <code>String</code> - The text to send.
     - .session <code>Array.&lt;Number&gt;</code> - Session IDs of target users.
     - .channel_id <code>Array.&lt;Number&gt;</code> - Channel IDs of target channels.
@@ -140,6 +148,7 @@ messages.  Use [MumbleConnection#sendMessage](MumbleConnection#sendMessage) for 
 Sends a raw voice frame to the server.  
 
 **Params**
+
 - chunk <code>Buffer</code> - 16bitLE PCM buffer of voice audio.
 
 
@@ -150,6 +159,7 @@ Consider using the streams.
 Find a specific user by their user ID.  
 
 **Params**
+
 - id <code>Number</code> - The user ID to search for.
 
 **Returns**: <code>User</code> - The user found or undefined.  
@@ -162,6 +172,7 @@ different sessions.
 Find a specific user by its name.  
 
 **Params**
+
 - name <code>String</code> - User name to search for.
 
 **Returns**: <code>User</code> - The user found or undefined.  
@@ -171,6 +182,7 @@ Find a specific user by its name.
 Find a specific user by their session ID.  
 
 **Params**
+
 - id <code>Number</code> - The session ID to search for.
 
 **Returns**: <code>User</code> - The user found or undefined.  
@@ -215,6 +227,7 @@ The current user.
 Emitted for the channel events.  
 
 **Params**
+
 - channel <code>Channel</code> - The channel that caused the event.
 - ...arguments <code>\*</code> - The original event arguments.
 
@@ -234,6 +247,7 @@ client.on( 'channel-move', function( channel ) {
 Emitted when a new channel is created.  
 
 **Params**
+
 - channel <code>Channel</code> - The new channel.
 
 
@@ -242,6 +256,7 @@ Emitted when a new channel is created.
 Emitted for errors.  
 
 **Params**
+
 - error <code>MumbleError</code> - The error details.
 
 
@@ -253,9 +268,10 @@ likely crash the node process with a proper error message.
 Emitted when a text message is received.  
 
 **Params**
+
 - message <code>String</code> - The text that was sent.
 - user <code>User</code> - The user who sent the message.
-- scope <code>String</code> - The scope in which the message was received. 'private' if the message was
+- scope <code>String</code> - The scope in which the message was received. 'user' if the message was
      sent directly to the current user or 'channel 'if it was received
      through the channel.
 
@@ -265,6 +281,7 @@ Emitted when a text message is received.
 Emitted for the user events.  
 
 **Params**
+
 - user <code>User</code> - The user that caused the event.
 - ...arguments <code>\*</code> - The original event arguments.
 
@@ -284,6 +301,7 @@ client.on( 'user-move', function( user ) {
 Emitted when a new user connects to the server.  
 
 **Params**
+
 - user <code>User</code> - The connected user.
 
 

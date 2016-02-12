@@ -13,6 +13,7 @@ Output stream for streaming audio out of Mumble.
 <a name="new_MumbleOutputStream_new"></a>
 ### new MumbleOutputStream(connection)
 **Params**
+
 - connection <code>MumbleConnection</code> - Mumble connection to read from
 
 
@@ -24,6 +25,7 @@ it like there are for the InputStream.
 <a name="MumbleOutputStream+_read"></a>
 ### mumbleOutputStream._read(size)
 **Params**
+
 - size <code>Number</code> - Number of bytes to read
 
 

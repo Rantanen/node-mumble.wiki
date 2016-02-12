@@ -27,6 +27,7 @@ Single channel on the server.
 Adds a sub-channel to the current channel.  
 
 **Params**
+
 - name <code>String</code> - New sub-channel name.
 
 
@@ -35,6 +36,7 @@ Adds a sub-channel to the current channel.
 Retrieves the channel permissions  
 
 **Params**
+
 - callback <code>function</code> - Result callback
 
 
@@ -53,6 +55,7 @@ Removes the current channel.
 Sends a message to the channel.  
 
 **Params**
+
 - message <code>String</code> - The message to send.
 
 
@@ -76,6 +79,7 @@ Users in the channel
 Emitted when this channel is linked to new ones.  
 
 **Params**
+
 - newChannels <code>[Array.&lt;Channel&gt;](#Channel)</code> - The newly linked channels.
 
 
@@ -86,6 +90,7 @@ Also available through the client `channel-links-add` event.
 Emitted when channel links are removed.  
 
 **Params**
+
 - linksRemove <code>[Array.&lt;Channel&gt;](#Channel)</code> - The removed channels.
 
 
@@ -96,6 +101,7 @@ Also available through the client `channel-links-remove` event.
 Emitted when the channel is moved in the channel hierarchy.  
 
 **Params**
+
 - oldParent <code>[Channel](#Channel)</code> - Old parent channel.
 - newParent <code>[Channel](#Channel)</code> - New parent channel.
 
@@ -107,6 +113,7 @@ Also available through the client `channel-move` event.
 Emitted when the channel permissions are updated.  
 
 **Params**
+
 - permissions <code>Permissions</code> - The new permissions
 
 
