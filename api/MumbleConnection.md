@@ -10,6 +10,7 @@
 </dl>
 
 <a name="MumbleConnection"></a>
+
 ## MumbleConnection(socket)
 **Params**
 
@@ -33,6 +34,7 @@ Mumble connection
     * [sendVoiceFrame(frame, [whisperTarget], [voiceSequence])](#user-content-MumbleConnection+sendVoiceFrame)
 
 <a name="MumbleConnection+authenticate"></a>
+
 ### mumbleConnection.authenticate(name)
 **Params**
 
@@ -42,16 +44,19 @@ Mumble connection
 Authenticate the user
 
 <a name="MumbleConnection+disconnect"></a>
+
 ### mumbleConnection.disconnect()
 
 Disconnects the client from Mumble
 
 <a name="MumbleConnection+initialize"></a>
+
 ### mumbleConnection.initialize()
 
 Send the static init information
 
 <a name="MumbleConnection+inputStream"></a>
+
 ### mumbleConnection.inputStream(options)
 **Params**
 
@@ -61,6 +66,7 @@ Send the static init information
 Returns a new input stream for audio.
 
 <a name="MumbleConnection+joinPath"></a>
+
 ### mumbleConnection.joinPath(url)
 **Params**
 
@@ -70,6 +76,7 @@ Returns a new input stream for audio.
 Join a channel specified by a Mumble URL
 
 <a name="MumbleConnection+outputStream"></a>
+
 ### mumbleConnection.outputStream(userSession)
 **Params**
 
@@ -81,6 +88,7 @@ Join a channel specified by a Mumble URL
 Returns a new output stream for audio.
 
 <a name="MumbleConnection+sendEncodedFrame"></a>
+
 ### mumbleConnection.sendEncodedFrame(packet, codec, [whisperTarget], [voiceSequence])
 Send encoded voice frames.  
 
@@ -94,6 +102,7 @@ Send encoded voice frames.
 
 
 <a name="MumbleConnection+sendMessage"></a>
+
 ### mumbleConnection.sendMessage(type, data)
 **Params**
 
@@ -104,6 +113,7 @@ Send encoded voice frames.
 Send a protocol message
 
 <a name="MumbleConnection+sendVoice"></a>
+
 ### mumbleConnection.sendVoice(packet, whisperTarget)
 **Params**
 
@@ -117,6 +127,7 @@ TODO: Add a flush timeout to flush remaining audio data if
       the buffer contains remnant data.
 
 <a name="MumbleConnection+sendVoiceFrame"></a>
+
 ### mumbleConnection.sendVoiceFrame(frame, [whisperTarget], [voiceSequence])
 Send a voice frame.  
 
@@ -131,6 +142,7 @@ Send a voice frame.
 
 
 <a name="encodeVersion"></a>
+
 ## encodeVersion()
 
 Encodes the version to an uint8 that can be sent to the server for version-exchange

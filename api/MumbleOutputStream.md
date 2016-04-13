@@ -1,4 +1,5 @@
 <a name="MumbleOutputStream"></a>
+
 ## MumbleOutputStream
 Output stream for streaming audio out of Mumble.  
 
@@ -11,6 +12,7 @@ Output stream for streaming audio out of Mumble.
     * [close()](#user-content-MumbleOutputStream+close)
 
 <a name="new_MumbleOutputStream_new"></a>
+
 ### new MumbleOutputStream(connection)
 **Params**
 
@@ -23,6 +25,7 @@ The output data will be 16-bit PCM at 48 kHz. There's no options to resample
 it like there are for the InputStream.
 
 <a name="MumbleOutputStream+_read"></a>
+
 ### mumbleOutputStream._read(size)
 **Params**
 
@@ -34,6 +37,7 @@ ReadableStream _read implementation
 This method is called by the ReadableStream when it requests more data.
 
 <a name="MumbleOutputStream+close"></a>
+
 ### mumbleOutputStream.close()
 Closes the stream  
 

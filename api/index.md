@@ -1,4 +1,5 @@
 <a name="connect"></a>
+
 ## connect(url, [options], done)
 Connect to the Mumble server.  
 

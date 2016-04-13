@@ -27,6 +27,7 @@ frame. E.g. it can be used to make a 16 Bit audio frame of an 8 Bit audio frame.
 </dl>
 
 <a name="toVarint"></a>
+
 ## toVarint(Integer)
 Converts a number to Mumble varint  
 
@@ -38,6 +39,7 @@ Converts a number to Mumble varint
 **Returns**: <code>Buffer</code> - Varint encoded number  
 
 <a name="fromVarint"></a>
+
 ## fromVarint(Varint)
 Converts a Mumble varint to an integer  
 
@@ -49,6 +51,7 @@ Converts a Mumble varint to an integer
 **Returns**: <code>Number</code> - Decoded integer  
 
 <a name="readPermissions"></a>
+
 ## readPermissions(permissionFlags)
 Read permission flags into an permission object.  
 
@@ -59,6 +62,7 @@ Read permission flags into an permission object.
 **Returns**: <code>Object</code> - Permission object with the bit flags decoded.  
 
 <a name="writePermissions"></a>
+
 ## writePermissions(permissionObject)
 Write permission flags into an permission object.  
 
@@ -69,6 +73,7 @@ Write permission flags into an permission object.
 **Returns**: <code>Number</code> - Permission bit flags  
 
 <a name="applyGain"></a>
+
 ## applyGain(frame, gain)
 **Params**
 
@@ -79,6 +84,7 @@ Write permission flags into an permission object.
 Applies gain to the audio rame.
 
 <a name="downmixChannels"></a>
+
 ## downmixChannels(frame, channels)
 **Params**
 
@@ -89,6 +95,7 @@ Applies gain to the audio rame.
 Downmixes multi-channel frame to mono.
 
 <a name="resample"></a>
+
 ## resample(frame, sourceRate, targetRate)
 Resamples the frame.  
 
@@ -104,6 +111,7 @@ the best quality. Also the source/target rate conversion must result in a
 whole number of samples for the frame size.
 
 <a name="rescaleToUInt16LE"></a>
+
 ## rescaleToUInt16LE(frame, sourceDepth, sourceUnsigned, sourceBE)
 Rescales the frame.  
 

@@ -1,4 +1,5 @@
 <a name="MumbleConnectionManager"></a>
+
 ## MumbleConnectionManager
 Mumble connection manager  
 
@@ -9,6 +10,7 @@ Mumble connection manager
     * [connect(done)](#user-content-MumbleConnectionManager+connect)
 
 <a name="new_MumbleConnectionManager_new"></a>
+
 ### new MumbleConnectionManager(url, options)
 **Params**
 
@@ -24,6 +26,7 @@ It can be either host with optional port specified with `host:port`
 or then the full `mumble://`.
 
 <a name="MumbleConnectionManager+connect"></a>
+
 ### mumbleConnectionManager.connect(done)
 Connect to the Mumble server.  
 

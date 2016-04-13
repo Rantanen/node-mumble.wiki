@@ -1,4 +1,5 @@
 <a name="MumbleError"></a>
+
 ## MumbleError(name, data)
 **Params**
 

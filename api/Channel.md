@@ -1,4 +1,5 @@
 <a name="Channel"></a>
+
 ## Channel()
 
 Single channel on the server.
@@ -23,6 +24,7 @@ Single channel on the server.
     * ['remove'](#user-content-Channel+event_remove)
 
 <a name="Channel+addSubChannel"></a>
+
 ### channel.addSubChannel(name)
 Adds a sub-channel to the current channel.  
 
@@ -32,6 +34,7 @@ Adds a sub-channel to the current channel.
 
 
 <a name="Channel+getPermissions"></a>
+
 ### channel.getPermissions(callback)
 Retrieves the channel permissions  
 
@@ -41,16 +44,19 @@ Retrieves the channel permissions
 
 
 <a name="Channel+join"></a>
+
 ### channel.join()
 Join the channel  
 
 
 <a name="Channel+remove"></a>
+
 ### channel.remove()
 Removes the current channel.  
 
 
 <a name="Channel+sendMessage"></a>
+
 ### channel.sendMessage(message)
 Sends a message to the channel.  
 
@@ -60,21 +66,25 @@ Sends a message to the channel.
 
 
 <a name="Channel+children"></a>
+
 ### channel.children
 Child channels  
 
 
 <a name="Channel+links"></a>
+
 ### channel.links
 Linked channels  
 
 
 <a name="Channel+users"></a>
+
 ### channel.users
 Users in the channel  
 
 
 <a name="Channel+event_links-add"></a>
+
 ### Event: 'links-add'
 Emitted when this channel is linked to new ones.  
 
@@ -86,6 +96,7 @@ Emitted when this channel is linked to new ones.
 Also available through the client `channel-links-add` event.
 
 <a name="Channel+event_links-remove"></a>
+
 ### Event: 'links-remove'
 Emitted when channel links are removed.  
 
@@ -97,6 +108,7 @@ Emitted when channel links are removed.
 Also available through the client `channel-links-remove` event.
 
 <a name="Channel+event_move"></a>
+
 ### Event: 'move'
 Emitted when the channel is moved in the channel hierarchy.  
 
@@ -109,6 +121,7 @@ Emitted when the channel is moved in the channel hierarchy.
 Also available through the client `channel-move` event.
 
 <a name="Channel+event_permissions-update"></a>
+
 ### Event: 'permissions-update'
 Emitted when the channel permissions are updated.  
 
@@ -120,6 +133,7 @@ Emitted when the channel permissions are updated.
 Also available through the client `channel-permissions-update` event.
 
 <a name="Channel+event_remove"></a>
+
 ### Event: 'remove'
 Emitted when the channel is removed from the channel tree.  
 
