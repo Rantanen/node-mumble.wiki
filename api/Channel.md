@@ -16,6 +16,8 @@ Single channel on the server.
     * [children](#user-content-Channel+children)
     * [links](#user-content-Channel+links)
     * [users](#user-content-Channel+users)
+    * [id](#user-content-Channel+id)
+    * [name](#user-content-Channel+name)
   * _Events_
     * ['links-add' (newChannels)](#user-content-Channel+event_links-add)
     * ['links-remove' (linksRemove)](#user-content-Channel+event_links-remove)
@@ -81,6 +83,18 @@ Linked channels
 
 ### channel.users
 Users in the channel  
+
+
+<a name="Channel+id"></a>
+
+### channel.id
+Unique id of the channel.  
+
+
+<a name="Channel+name"></a>
+
+### channel.name
+The name of the channel.   
 
 
 <a name="Channel+event_links-add"></a>
