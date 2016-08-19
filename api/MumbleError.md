@@ -3,8 +3,8 @@
 ## MumbleError(name, data)
 **Params**
 
-- name <code>String</code> - Error type name.
-- data <code>Object</code>
+- name <code>string</code> - Error type name.
+- data <code>Object</code> - Error data.
 
 
 Error class for delivering server errors.

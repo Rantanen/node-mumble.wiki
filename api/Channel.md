@@ -1,13 +1,18 @@
 <a name="Channel"></a>
 
-## Channel()
+## Channel(data, client)
+**Params**
+
+- data <code>Object</code> - Channel data.
+- client <code>MumbleClient</code> - Mumble client that owns the channel.
+
 
 Single channel on the server.
 
 
-* [Channel()](#user-content-Channel)
+* [Channel(data, client)](#user-content-Channel)
   * _Methods_
-    * [addSubChannel(name)](#user-content-Channel+addSubChannel)
+    * [addSubChannel(name, options)](#user-content-Channel+addSubChannel)
     * [getPermissions(callback)](#user-content-Channel+getPermissions)
     * [join()](#user-content-Channel+join)
     * [remove()](#user-content-Channel+remove)
@@ -16,23 +21,22 @@ Single channel on the server.
     * [children](#user-content-Channel+children)
     * [links](#user-content-Channel+links)
     * [users](#user-content-Channel+users)
-    * [id](#user-content-Channel+id)
-    * [name](#user-content-Channel+name)
   * _Events_
     * ['links-add' (newChannels)](#user-content-Channel+event_links-add)
     * ['links-remove' (linksRemove)](#user-content-Channel+event_links-remove)
     * ['move' (oldParent, newParent)](#user-content-Channel+event_move)
-    * ['permissions-update' (permissions)](#user-content-Channel+event_permissions-update)
+    * ['permissions-update' (query)](#user-content-Channel+event_permissions-update)
     * ['remove'](#user-content-Channel+event_remove)
 
 <a name="Channel+addSubChannel"></a>
 
-### channel.addSubChannel(name)
+### channel.addSubChannel(name, options)
 Adds a sub-channel to the current channel.  
 
 **Params**
 
-- name <code>String</code> - New sub-channel name.
+- name <code>string</code> - New sub-channel name.
+- options <code>Object</code> - Channel options.
 
 
 <a name="Channel+getPermissions"></a>
@@ -64,7 +68,7 @@ Sends a message to the channel.
 
 **Params**
 
-- message <code>String</code> - The message to send.
+- message <code>string</code> - The message to send.
 
 
 <a name="Channel+children"></a>
@@ -83,18 +87,6 @@ Linked channels
 
 ### channel.users
 Users in the channel  
-
-
-<a name="Channel+id"></a>
-
-### channel.id
-Unique id of the channel.  
-
-
-<a name="Channel+name"></a>
-
-### channel.name
-The name of the channel.   
 
 
 <a name="Channel+event_links-add"></a>
@@ -141,7 +133,7 @@ Emitted when the channel permissions are updated.
 
 **Params**
 
-- permissions <code>Permissions</code> - The new permissions
+- query <code>Permissions</code> - The new permissions
 
 
 Also available through the client `channel-permissions-update` event.

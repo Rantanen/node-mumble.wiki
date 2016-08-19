@@ -1,20 +1,27 @@
 <a name="User"></a>
 
-## User()
+## User(data, client)
+**Params**
+
+- data <code>Object</code> - User data.
+- client <code>MumbleClient</code> - Mumble client that owns this user.
+
 
 Single user on the server.
 
 
-* [User()](#user-content-User)
+* [User(data, client)](#user-content-User)
   * _Methods_
     * [ban([reason])](#user-content-User+ban)
     * [canHear()](#user-content-User+canHear)
     * [canTalk()](#user-content-User+canTalk)
     * [inputStream()](#user-content-User+inputStream)
+    * [isRegistered()](#user-content-User+isRegistered)
     * [kick([reason])](#user-content-User+kick)
     * [moveToChannel(channel)](#user-content-User+moveToChannel)
     * [outputStream([noEmptyFrames])](#user-content-User+outputStream)
     * [sendMessage(message)](#user-content-User+sendMessage)
+    * [setComment(comment)](#user-content-User+setComment)
     * [setSelfDeaf(isSelfDeaf)](#user-content-User+setSelfDeaf)
     * [setSelfMute(isSelfMute)](#user-content-User+setSelfMute)
   * _Properties_
@@ -47,7 +54,7 @@ Attempts to ban the user.
 
 **Params**
 
-- [reason] <code>String</code> - The reason to ban the user for.
+- [reason] <code>string</code> - The reason to ban the user for.
 
 
 <a name="User+canHear"></a>
@@ -71,6 +78,13 @@ Returns an input stream for sending audio to the user.
 
 **Returns**: <code>MumbleInputStream</code> - Input stream.  
 
+<a name="User+isRegistered"></a>
+
+### user.isRegistered()
+_true_ when the user is registered on the server.  
+
+**Returns**: <code>Boolean</code> - _true_ if the user is registered.  
+
 <a name="User+kick"></a>
 
 ### user.kick([reason])
@@ -78,7 +92,7 @@ Attempts to kick the user.
 
 **Params**
 
-- [reason] <code>String</code> - The reason to kick the user for.
+- [reason] <code>string</code> - The reason to kick the user for.
 
 
 <a name="User+moveToChannel"></a>
@@ -88,7 +102,7 @@ Moves the user to a channel
 
 **Params**
 
-- channel <code>Channel</code> | <code>String</code> - Channel name or a channel object
+- channel <code>Channel</code> | <code>string</code> - Channel name or a channel object
 
 
 <a name="User+outputStream"></a>
@@ -111,7 +125,17 @@ Sends a message to the user.
 
 **Params**
 
-- message <code>String</code> - The message to send.
+- message <code>string</code> - The message to send.
+
+
+<a name="User+setComment"></a>
+
+### user.setComment(comment)
+Set the user&#x27;s comment. Displayed when user&#x27;s name is hovered over in client.  
+
+**Params**
+
+- comment <code>String</code> - The new comment
 
 
 <a name="User+setSelfDeaf"></a>

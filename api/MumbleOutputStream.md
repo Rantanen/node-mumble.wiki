@@ -13,10 +13,12 @@ Output stream for streaming audio out of Mumble.
 
 <a name="new_MumbleOutputStream_new"></a>
 
-### new MumbleOutputStream(connection)
+### new MumbleOutputStream(connection, sessionId, options)
 **Params**
 
-- connection <code>MumbleConnection</code> - Mumble connection to read from
+- connection <code>MumbleConnection</code> - Mumble connection to read from.
+- sessionId <code>number</code> - User session ID.
+- options <code>Object</code> - Stream options.
 
 
 The stream implements the `ReadableStream` interface
@@ -29,7 +31,7 @@ it like there are for the InputStream.
 ### mumbleOutputStream._read(size)
 **Params**
 
-- size <code>Number</code> - Number of bytes to read
+- size <code>number</code> - Number of bytes to read
 
 
 ReadableStream _read implementation

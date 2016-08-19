@@ -5,7 +5,7 @@ Connect to the Mumble server.
 
 **Params**
 
-- url <code>String</code> - Mumble server address.
+- url <code>string</code> - Mumble server address.
 - [options] <code>Object</code> - TLS options.
 - done <code>function</code> - Connection callback receiving [MumbleClient](MumbleClient).
 

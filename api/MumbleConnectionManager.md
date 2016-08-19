@@ -14,7 +14,7 @@ Mumble connection manager
 ### new MumbleConnectionManager(url, options)
 **Params**
 
-- url <code>String</code> - Mumble server address.
+- url <code>string</code> - Mumble server address.
 - options <code>Object</code> - TLS options.
 
 

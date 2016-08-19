@@ -1,13 +1,17 @@
 <a name="MumbleClient"></a>
 
-## MumbleClient()
+## MumbleClient(connection)
 Mumble client API  
+
+**Params**
+
+- connection <code>MumbleConnection</code> - The underlying connection.
 
 
 Instances should be created with Mumble.connect().
 
 
-* [MumbleClient()](#user-content-MumbleClient)
+* [MumbleClient(connection)](#user-content-MumbleClient)
   * _Methods_
     * [authenticate(name, password, tokens)](#user-content-MumbleClient+authenticate)
     * [channelById(id)](#user-content-MumbleClient+channelById)
@@ -16,9 +20,9 @@ Instances should be created with Mumble.connect().
     * [disconnect()](#user-content-MumbleClient+disconnect)
     * [inputStream(options)](#user-content-MumbleClient+inputStream)
     * [inputStreamForUser(sessionId, options)](#user-content-MumbleClient+inputStreamForUser)
-    * ~~[joinPath()](#user-content-MumbleClient+joinPath)~~
+    * ~~[joinPath(path)](#user-content-MumbleClient+joinPath)~~
     * [outputStream(userid)](#user-content-MumbleClient+outputStream)
-    * [sendMessage(message)](#user-content-MumbleClient+sendMessage)
+    * [sendMessage(message, recipients)](#user-content-MumbleClient+sendMessage)
     * [sendVoice(chunk)](#user-content-MumbleClient+sendVoice)
     * [userById(id)](#user-content-MumbleClient+userById)
     * [userByName(name)](#user-content-MumbleClient+userByName)
@@ -44,11 +48,11 @@ Authenticate on the server.
 
 **Params**
 
-- name <code>String</code> - Username. Ignored for registered users who will use the username
+- name <code>string</code> - Username. Ignored for registered users who will use the username
      registered with the certificate.
-- password <code>String</code> - Optional password. Required if the username is in use and certificate
+- password <code>string</code> - Optional password. Required if the username is in use and certificate
      isn't supplied.
-- tokens <code>Array.&lt;String&gt;</code> - list of ACL tokens to apply on connection
+- tokens <code>Array.&lt;string&gt;</code> - list of ACL tokens to apply on connection
 
 
 This method must be invoked to start the authentication handshake. Once the
@@ -62,7 +66,7 @@ Find a specific channel by its channel_id.
 
 **Params**
 
-- id <code>Number</code> - Channel ID to search for.
+- id <code>number</code> - Channel ID to search for.
 
 **Returns**: <code>Channel</code> - The channel found or undefined.  
 
@@ -73,7 +77,7 @@ Find a specific channel by its name.
 
 **Params**
 
-- name <code>String</code> - Channel name to search for.
+- name <code>string</code> - Channel name to search for.
 
 **Returns**: <code>Channel</code> - The first channel found or undefined.  
 
@@ -84,7 +88,7 @@ FInd a specific channel by its path.
 
 **Params**
 
-- path <code>String</code> - Channel path
+- path <code>string</code> - Channel path
 
 **Returns**: <code>Channel</code> - The channel found or undefined.  
 
@@ -113,17 +117,21 @@ Allocates an input stream for a specific user session
 
 **Params**
 
-- sessionId <code>Number</code> | <code>Array</code> - Single user session ID or an array of those.
+- sessionId <code>number</code> | <code>Array</code> - Single user session ID or an array of those.
 - options <code>Object</code> - Input stream options.
 
 **Returns**: <code>MumbleInputStream</code> - Input stream  
 
 <a name="MumbleClient+joinPath"></a>
 
-### ~~mumbleClient.joinPath()~~
+### ~~mumbleClient.joinPath(path)~~
 ***Deprecated***
 
 Join a channel specified by a Mumble URL  
+
+**Params**
+
+- path <code>string</code> - Path to join.
 
 
 <a name="MumbleClient+outputStream"></a>
@@ -133,7 +141,7 @@ Retrieves an audio output stream.
 
 **Params**
 
-- userid <code>Number</code> - Optional user session ID. Defines the user whose audio the stream will
+- userid <code>number</code> - Optional user session ID. Defines the user whose audio the stream will
      handle. If omitted the stream will output mixed audio.
 
 **Returns**: <code>MumbleOutputStream</code> - -
@@ -141,14 +149,15 @@ Retrieves an audio output stream.
 
 <a name="MumbleClient+sendMessage"></a>
 
-### mumbleClient.sendMessage(message)
+### mumbleClient.sendMessage(message, recipients)
 Sends a text message to recipients.  
 
 **Params**
 
-- message <code>String</code> - The text to send.
-    - .session <code>Array.&lt;Number&gt;</code> - Session IDs of target users.
-    - .channel_id <code>Array.&lt;Number&gt;</code> - Channel IDs of target channels.
+- message <code>string</code> - The text to send.
+- recipients <code>Array.&lt;Object&gt;</code> - Target users.
+    - .session <code>Array.&lt;number&gt;</code> - Session IDs of target users.
+    - .channel_id <code>Array.&lt;number&gt;</code> - Channel IDs of target channels.
 
 
 Previously a method with the same name was used to send raw Mumble protocol
@@ -173,7 +182,7 @@ Find a specific user by their user ID.
 
 **Params**
 
-- id <code>Number</code> - The user ID to search for.
+- id <code>number</code> - The user ID to search for.
 
 **Returns**: <code>User</code> - The user found or undefined.  
 
@@ -187,7 +196,7 @@ Find a specific user by its name.
 
 **Params**
 
-- name <code>String</code> - User name to search for.
+- name <code>string</code> - User name to search for.
 
 **Returns**: <code>User</code> - The user found or undefined.  
 
@@ -198,11 +207,12 @@ Find a specific user by their session ID.
 
 **Params**
 
-- id <code>Number</code> - The session ID to search for.
+- id <code>number</code> - The session ID to search for.
 
 **Returns**: <code>User</code> - The user found or undefined.  
 
-Every connected user has a session ID. The ID identifies the current connection and will change when the user reconnects.
+Every connected user has a session ID. The ID identifies the current
+connection and will change when the user reconnects.
 
 <a name="MumbleClient+users"></a>
 
@@ -293,9 +303,9 @@ Emitted when a text message is received.
 
 **Params**
 
-- message <code>String</code> - The text that was sent.
+- message <code>string</code> - The text that was sent.
 - user <code>User</code> - The user who sent the message.
-- scope <code>String</code> - The scope in which the message was received. 'user' if the message was
+- scope <code>string</code> - The scope in which the message was received. 'user' if the message was
      sent directly to the current user or 'channel 'if it was received
      through the channel.
 
